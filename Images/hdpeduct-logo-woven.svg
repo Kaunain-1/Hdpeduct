@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112" role="img" aria-label="Hdpeduct logo">
+  <title>Hdpeduct</title>
+  <defs>
+    <linearGradient id="pipeBlue" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="104">
+      <stop offset="0" stop-color="#3D7BE0"/>
+      <stop offset="0.45" stop-color="#1D4FA3"/>
+      <stop offset="1" stop-color="#10265C"/>
+    </linearGradient>
+    <linearGradient id="pipeOrange" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="104">
+      <stop offset="0" stop-color="#FF8A4A"/>
+      <stop offset="0.5" stop-color="#EF4B18"/>
+      <stop offset="1" stop-color="#C22E06"/>
+    </linearGradient>
+  </defs>
+
+  <!-- orange registration corners (echoes the site's drafting-sheet frame) -->
+  <g fill="none" stroke="#EF4B18" stroke-width="4">
+    <path d="M6 18 V6 H18"/>
+    <path d="M158 6 H170 V18"/>
+    <path d="M170 94 V106 H158"/>
+    <path d="M18 106 H6 V94"/>
+  </g>
+
+  <!-- HD pipe letters -->
+  <g fill="none" stroke="url(#pipeBlue)" stroke-width="13">
+    <path d="M30 18 V94"/>
+    <path d="M66 18 V94"/>
+    <path d="M66 18 H95 A38 38 0 0 1 95 94 H66"/>
+  </g>
+
+  <!-- orange microduct weaving through the letters -->
+  <path d="M14 86 C38 86 45 40 76 44 C104 47 108 80 134 74 C148 71 156 62 160 55"
+        fill="none" stroke="url(#pipeOrange)" stroke-width="11"/>
+  <path d="M14 82 C38 82 45 37 76 41 C104 44 108 76 134 70 C148 67 156 59 160 52"
+        fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.3"/>
+
+  <!-- weave: blue stem passes back over the orange pipe -->
+  <path d="M66 36 V58" fill="none" stroke="url(#pipeBlue)" stroke-width="13"/>
+
+  <!-- flange joint rings -->
+  <g stroke="#0B1B40" stroke-width="4" opacity="0.85">
+    <path d="M22 24 H38"/>
+    <path d="M58 24 H74"/>
+    <path d="M84 10 V26"/>
+  </g>
+
+  <!-- open pipe end on the right (flush ring face); left end is a flat cut -->
+  <g>
+    <circle cx="160" cy="55" r="7.5" fill="url(#pipeOrange)" stroke="#8F2103" stroke-width="2.5"/>
+    <circle cx="160" cy="55" r="3.4" fill="#5E1500"/>
+  </g>
+</svg>

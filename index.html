@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#efece4">
   <meta name="description" content="Hdpeduct - Engineered HDPE pipes, telecom microducts, and infrastructure piping solutions across Saudi Arabia and the GCC.">
-  <link rel="icon" type="image/png" href="Images/logo.png">
+  <link rel="icon" type="image/svg+xml" href="Images/hdpeduct-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -1326,7 +1326,7 @@
     .catalogue-top-meta, .cat-btn span, .value-card::before {
       font-family: var(--font-mono);
     }
-    #home, #categories, #catalog, #partners, #about { scroll-margin-top: 86px; }
+    #home, #categories, #catalog, #partners, #blog, #about { scroll-margin-top: 86px; }
 
     /* ---------- Page frame: crop marks + revision rail ---------- */
     .sheet-frame {
@@ -1527,9 +1527,9 @@
       background: var(--band-bg);
       border-bottom: 0;
       color: #b8b2a6;
-      padding: 8px 0;
-      font-size: 9px;
-      letter-spacing: 0.18em;
+      padding: 10px 0;
+      font-size: 12px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
     body[data-theme="light"] .topbar {
@@ -1537,6 +1537,10 @@
       border-bottom: 0;
       color: #b8b2a6;
     }
+    .topbar-content { flex-wrap: wrap; row-gap: 5px; }
+    .topbar-contact { flex-wrap: wrap; align-items: center; row-gap: 4px; }
+    .topbar-contact a { display: inline-flex; align-items: center; gap: 6px; }
+    .topbar-wa-icon { width: 17px; height: 17px; flex: none; }
     .topbar a { color: #ded9cd; transition: color 0.18s ease; }
     .topbar a:hover { color: var(--accent); }
 
@@ -1686,7 +1690,7 @@
     }
     .hero-content h1 {
       font-family: var(--font-display);
-      font-size: clamp(40px, 5.7vw, 82px);
+      font-size: clamp(38px, 4.8vw, 68px);
       font-weight: 800;
       line-height: 0.94;
       letter-spacing: -0.045em;
@@ -1695,7 +1699,14 @@
       color: var(--text-main);
       background: none;
       -webkit-text-fill-color: currentColor;
-      text-wrap: balance;
+      /* Fixed 3-line box: every slide title occupies the same space, so the
+         buttons, slider nav and metrics below never shift between slides. */
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: calc(2.82em + 4px);
     }
     .hero-content h1::first-letter { color: var(--accent); }
     .hero-content p {
@@ -1704,6 +1715,13 @@
       color: var(--text-muted);
       max-width: 54ch;
       margin-bottom: 28px;
+      /* Fixed 2-line box for the same no-layout-shift guarantee. */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: calc(3.4em + 2px);
     }
     .hero-actions { gap: 12px; flex-wrap: wrap; }
     .hero-slider-nav {
@@ -1783,7 +1801,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 430px;
+      height: 430px;
       padding: 36px;
       border-radius: 0;
       border: 1px solid var(--text-main);
@@ -1991,6 +2009,7 @@
     .categories-section,
     .catalogue-section,
     .partner-section,
+    .blog-section,
     .about-section {
       position: relative;
       overflow: hidden;
@@ -1999,7 +2018,8 @@
       border: 0;
     }
     .categories-section::before,
-    .partner-section::before {
+    .partner-section::before,
+    .blog-section::before {
       content: "";
       position: absolute;
       top: 0;
@@ -2017,6 +2037,7 @@
     .categories-section .container,
     .catalogue-section .container,
     .partner-section .container,
+    .blog-section .container,
     .about-section .container {
       position: relative;
       z-index: 1;
@@ -2169,6 +2190,7 @@
     }
     .category-card:hover .category-icon { color: #141311; }
     .category-icon img { width: 30px; height: 30px; object-fit: contain; }
+    .category-icon svg { width: 26px; height: 26px; display: block; }
     .category-card h3 {
       font-family: var(--font-display);
       font-size: 12.5px;
@@ -2372,12 +2394,25 @@
       letter-spacing: -0.012em;
       line-height: 1.3;
       margin-bottom: 6px;
+      /* Every product name gets the same 2-line box, whatever its length. */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.6em;
     }
     .product-info p {
       font-size: 12px;
       line-height: 1.6;
       color: var(--text-muted);
       margin-bottom: 11px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 3.2em;
     }
     .product-card-actions { gap: 7px; }
     .product-card-actions .btn {
@@ -2390,6 +2425,110 @@
     }
     .product-card-actions .btn-accent:hover,
     .product-card-actions .btn-primary:hover { transform: none; box-shadow: none; }
+
+    /* ---------- Blog: project journal cards ---------- */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      overflow: hidden;
+      animation: v3-rise 0.5s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .blog-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--text-main);
+      box-shadow: 8px 8px 0 var(--accent);
+    }
+    .blog-thumb {
+      position: relative;
+      height: 146px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .blog-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .blog-thumb.fallback img { width: auto; height: 62%; object-fit: contain; }
+    .blog-status {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      padding: 3px 8px;
+      border: 1px solid var(--text-main);
+      background: var(--accent);
+      color: #141311;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .blog-status[data-status="Ongoing"] { background: var(--text-main); color: var(--bg); }
+    .blog-status[data-status="Completed"] { background: var(--bg-card); color: var(--text-muted); }
+    .blog-info { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .blog-meta {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 8px;
+    }
+    .blog-info h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.012em;
+      margin-bottom: 8px;
+    }
+    .blog-content {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .blog-card.expanded .blog-content { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+    .blog-toggle {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      background: none;
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .blog-toggle:hover { color: var(--accent); }
+    .blog-empty {
+      grid-column: 1 / -1;
+      padding: 40px 20px;
+      border: 1px dashed var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .footer-column a svg.topbar-wa-icon { vertical-align: -3px; margin-right: 5px; }
 
     /* ---------- Partners: directory ledger ---------- */
     .partner-grid {
@@ -2883,6 +3022,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Keep the blue logo mark readable on dark surfaces (dark theme + ink footer). */
+    body[data-theme="dark"] .brand-logo img,
+    .site-footer .brand-logo img { filter: brightness(1.55); }
+
     /* Small orange micro-labels use a darker accent so they stay AA readable. */
     .product-category-label,
     .partner-card .partner-role,
@@ -2894,6 +3037,34 @@
       color: var(--accent-text);
     }
 
+    /* ---------- Motion polish: buttery theme + hover transitions ---------- */
+    html { scroll-behavior: smooth; }
+    body,
+    .site-header,
+    .topbar,
+    .product-card,
+    .category-card,
+    .blog-card,
+    .partner-card,
+    .value-card,
+    .catalogue-sidebar,
+    .catalogue-box,
+    .modal-window,
+    .detail-modal-window,
+    .admin-nav-bar,
+    .admin-editor-card {
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+    }
+    .product-thumb img,
+    .blog-thumb img,
+    .category-icon img,
+    .category-icon svg {
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+    a, button, input, select, textarea {
+      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 1100px) {
       .sheet-rail { display: none; }
@@ -2902,12 +3073,13 @@
       .scroll-gauge-carriage { width: 22px; font-size: 7px; }
       .catalogue-wrapper { grid-template-columns: 230px minmax(0, 1fr); gap: 26px; }
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .partner-card { grid-template-columns: 100px 200px minmax(0, 1fr) 110px; gap: 16px; }
     }
     @media (max-width: 900px) {
       .scroll-gauge { display: none; }
       .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-      .hero-visual-card { min-height: 360px; }
+      .hero-visual-card { height: 360px; }
       .hero-section::after { right: 0; width: 120px; }
       .hero-stamp { top: -16px; right: 2px; }
       .hero-content h1 { max-width: 18ch; }
@@ -2920,7 +3092,7 @@
     @media (max-width: 760px) {
       .sheet-frame { inset: 6px; }
       .sheet-frame span { width: 10px; height: 10px; }
-      .topbar { padding: 7px 0; font-size: 8px; letter-spacing: 0.14em; }
+      .topbar { padding: 9px 0; font-size: 10.5px; letter-spacing: 0.08em; }
       .topbar-content { gap: 3px; }
       .topbar-contact { gap: 3px 12px; }
       .header-nav { height: 62px; }
@@ -2941,11 +3113,11 @@
         box-shadow: 6px 6px 0 var(--accent);
       }
       .nav-menu.open > a,
-      .nav-menu.open > .nav-dropdown > summary { width: 100%; }
+      .nav-menu.open > .nav-dropdown > summary { width: 100%; text-align: left; }
       .hero-section { padding: 44px 0 52px; }
-      .hero-content h1 { font-size: clamp(34px, 9.8vw, 50px); }
-      .hero-content p { font-size: 14px; }
-      .hero-visual-card { min-height: 300px; padding: 22px; box-shadow: 6px 6px 0 var(--accent); }
+      .hero-content h1 { font-size: clamp(34px, 9.8vw, 50px); -webkit-line-clamp: 4; line-clamp: 4; height: calc(3.76em + 4px); }
+      .hero-content p { font-size: 14px; -webkit-line-clamp: 3; line-clamp: 3; height: calc(5.1em + 2px); }
+      .hero-visual-card { height: 300px; padding: 22px; box-shadow: 6px 6px 0 var(--accent); }
       .hero-visual-card::after { font-size: 6.5px; left: 12px; }
       .hero-stamp { display: none; }
       .hero-tag { font-size: 6.5px; right: 12px; bottom: 8px; }
@@ -2956,7 +3128,7 @@
       .signal-ticker::before, .signal-ticker::after { width: 34px; }
       .ticker-group { gap: 22px; padding-right: 22px; }
       .ticker-group span { gap: 22px; font-size: 8.5px; letter-spacing: 0.18em; }
-      .categories-section, .catalogue-section, .partner-section, .about-section { padding-top: 58px; padding-bottom: 58px; }
+      .categories-section, .catalogue-section, .partner-section, .blog-section, .about-section { padding-top: 58px; padding-bottom: 58px; }
       .section-header { margin-bottom: 30px; padding-bottom: 16px; }
       .chapter-mark { top: 6px; font-size: clamp(66px, 20vw, 110px); }
       .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2965,6 +3137,8 @@
       .category-card h3 { font-size: 11px; }
       .catalogue-sidebar { padding: 13px; }
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .blog-grid { grid-template-columns: minmax(0, 1fr); }
+      .blog-thumb { height: 150px; }
       .catalogue-box { height: 600px; padding: 12px; }
       .product-thumb { height: 118px; }
       .product-thumb img { max-height: 82px; }
@@ -3008,6 +3182,7 @@
       body::before {
         animation: none !important;
       }
+      html { scroll-behavior: auto; }
       .hero-visual-card { transform: none !important; }
       .reveal-init { opacity: 1; transform: none; }
     }
@@ -3032,7 +3207,7 @@
     <div class="container topbar-content">
       <a href="javascript:void(0)" class="open-contact-trigger">✉ info@hdpeduct.net</a>
       <div class="topbar-contact">
-        <a href="https://wa.me/966571209932" target="_blank" rel="noopener noreferrer">☎ +966 571209932</a>
+        <a href="https://wa.me/966571209932" target="_blank" rel="noopener noreferrer" aria-label="Chat with Hdpeduct on WhatsApp"><svg class="topbar-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EF4B18" d="M3 3h18v13H13l-4.5 5v-5H3z"/><path fill="#141311" transform="translate(6.4 4.8) scale(0.48)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+966 571209932</a>
         <span>Riyadh, Saudi Arabia</span>
       </div>
     </div>
@@ -3042,7 +3217,7 @@
   <header class="site-header">
     <div class="container header-nav">
       <a href="#home" class="brand-logo" aria-label="Hdpeduct Home">
-        <img src="Images/logo.png" alt="Hdpeduct Logo" onerror="this.onerror=null; this.src='assets/hdpeduct_logo_nobg.png';">
+        <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" onerror="this.onerror=null; this.src='Images/logo.png';">
         <span>HDP<b>EDUCT</b></span>
       </a>
 
@@ -3054,6 +3229,7 @@
             <a href="#catalog">Full Product Catalogue</a>
           </div>
         </details>
+        <a href="#blog">Blog</a>
         <a href="#about">About Us</a>
         <a href="javascript:void(0)" class="open-contact-trigger">Contact</a>
       </nav>
@@ -3174,9 +3350,22 @@
       </div>
     </section>
 
+    <!-- Blog / Projects Section -->
+    <section class="blog-section" id="blog">
+      <span class="chapter-mark" aria-hidden="true">02</span>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Project Journal</span>
+          <h2>Upcoming Projects &amp; Updates</h2>
+          <p>New infrastructure projects, site updates, and company announcements from the Hdpeduct team.</p>
+        </div>
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
     <!-- Full Catalogue -->
     <section class="catalogue-section" id="catalog">
-      <span class="chapter-mark" aria-hidden="true">02</span>
+      <span class="chapter-mark" aria-hidden="true">03</span>
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Directory</span>
@@ -3207,7 +3396,7 @@
 
     <!-- Partners Section -->
     <section class="partner-section" id="partners">
-      <span class="chapter-mark" aria-hidden="true">03</span>
+      <span class="chapter-mark" aria-hidden="true">04</span>
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Collaborative Network</span>
@@ -3220,7 +3409,7 @@
 
     <!-- About Section -->
     <section class="about-section" id="about">
-      <span class="chapter-mark" aria-hidden="true">04</span>
+      <span class="chapter-mark" aria-hidden="true">05</span>
       <div class="container">
         <div class="about-grid">
           <div class="about-text">
@@ -3264,7 +3453,7 @@
       <div class="footer-grid">
         <div class="footer-column">
           <div class="brand-logo" style="margin-bottom:14px;">
-            <img src="Images/logo.png" alt="Hdpeduct Logo" onerror="this.onerror=null; this.src='assets/hdpeduct_logo_nobg.png';">
+            <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" onerror="this.onerror=null; this.src='Images/logo.png';">
             <span>HDP<b style="color:var(--accent)">EDUCT</b></span>
           </div>
           <p>Engineered HDPE pipes, telecom microducts, and infrastructure piping solutions across Saudi Arabia and the GCC.</p>
@@ -3287,7 +3476,7 @@
         <div class="footer-column">
           <h4>Contact &amp; Location</h4>
           <p style="margin-bottom:10px;">Riyadh, Kingdom of Saudi Arabia</p>
-          <a href="https://wa.me/966571209932" target="_blank" rel="noopener noreferrer">☎ +966 571209932</a>
+          <a href="https://wa.me/966571209932" target="_blank" rel="noopener noreferrer" aria-label="Chat with Hdpeduct on WhatsApp"><svg class="topbar-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EF4B18" d="M3 3h18v13H13l-4.5 5v-5H3z"/><path fill="#141311" transform="translate(6.4 4.8) scale(0.48)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+966 571209932</a>
           <a href="javascript:void(0)" class="open-contact-trigger">✉ info@hdpeduct.net</a>
         </div>
       </div>
@@ -3382,7 +3571,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
         <div>
           <h2 style="font-size:26px;">Dashboard Overview</h2>
-          <p style="color:var(--text-muted); font-size:14px;">Manage the product catalogue, classifications, collaborative network, and homepage slides.</p>
+          <p style="color:var(--text-muted); font-size:14px;">Manage the product catalogue, classifications, collaborative network, homepage slides, and blog posts.</p>
         </div>
         <button class="btn btn-accent" id="adminAddProductModalTrigger" type="button">＋ Add New Product</button>
       </div>
@@ -3392,6 +3581,7 @@
         <button class="admin-tab" data-tab="tabCategories" type="button">Classifications</button>
         <button class="admin-tab" data-tab="tabPartners" type="button">Collaborative Network</button>
         <button class="admin-tab" data-tab="tabHero" type="button">Hero Slides</button>
+        <button class="admin-tab" data-tab="tabBlog" type="button">Blog Posts</button>
         <button class="admin-tab" data-tab="tabAdd" type="button">Add / Edit Form</button>
       </div>
 
@@ -3475,6 +3665,50 @@
         <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px;">
           <h3 style="margin-bottom:16px;">Active Homepage Banner Slides</h3>
           <div id="adminHeroSlidesContainer"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Blog Posts -->
+      <div class="admin-panel" id="tabBlog">
+        <div class="admin-editor-card">
+          <h3>Blog Posts</h3>
+          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Write project updates and announcements for the Blog section. Add an image using its public URL (optional).</p>
+          <form id="adminBlogForm" class="admin-editor-form">
+            <div class="form-group full-width">
+              <label for="blogTitleInput">Post Title</label>
+              <input id="blogTitleInput" required maxlength="120" placeholder="e.g. Riyadh FTTH Microduct Rollout — Phase 2">
+            </div>
+            <div class="form-group">
+              <label for="blogStatusSelect">Status</label>
+              <select id="blogStatusSelect" required>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Announcement">Announcement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="blogCategoryInput">Category</label>
+              <input id="blogCategoryInput" maxlength="60" placeholder="e.g. Upcoming Project">
+            </div>
+            <div class="form-group">
+              <label for="blogDateInput">Date</label>
+              <input id="blogDateInput" type="date">
+            </div>
+            <div class="form-group">
+              <label for="blogImageUrlInput">Image URL (optional)</label>
+              <input id="blogImageUrlInput" type="url" placeholder="https://example.com/project.jpg">
+            </div>
+            <div class="form-group full-width">
+              <label for="blogContentInput">Post Content</label>
+              <textarea id="blogContentInput" required maxlength="4000" rows="5" placeholder="Write the update, project details, timelines..."></textarea>
+            </div>
+            <div class="admin-editor-actions">
+              <button class="btn btn-primary" type="submit" id="saveBlogBtn">Publish Post</button>
+              <button class="btn btn-outline" type="button" id="cancelBlogEditBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+          <div class="admin-editor-list" id="adminBlogList"></div>
         </div>
       </div>
 
@@ -3564,24 +3798,33 @@
         { title: "High-Performance Air-Blown Microducts", eyebrow: "FTTx & 5G Rollouts", description: "Durable multi-pathway microducts designed for long-distance optical fiber installations across harsh soils.", buttonLabel: "View Catalogue", destination: "#catalog" }
       ];
 
+      const starterBlogPosts = [
+        { id: "blog-1", title: "Riyadh FTTH Microduct Rollout — Phase 2", category: "Upcoming Project", status: "Upcoming", date: "2027-01-15", image: "", content: "Hdpeduct is preparing HDPE microducts, subduct bundles, and installation accessories for the next phase of Riyadh FTTH expansion. Multi-way microducts will support long-distance air-blown fiber installation across new districts, with staged deliveries planned through 2027." },
+        { id: "blog-2", title: "5G Fronthaul Corridor HDPE Works", category: "Project Update", status: "Ongoing", date: "2026-12-01", image: "", content: "Supply is under way for a 5G fronthaul corridor program using high ring-stiffness HDPE main ducts and duct spacers. Installation teams are coordinating trench alignment and subduct placement along highway and metro utility corridors." },
+        { id: "blog-3", title: "Eastern Province Industrial HDPE Main Duct Supply", category: "Upcoming Project", status: "Upcoming", date: "2027-02-01", image: "", content: "A new industrial-zone package in the Eastern Province will use corrugated HDPE ducts and PE100 main ducts for utility crossings. Final specifications and delivery scheduling will be confirmed with the project consultants." }
+      ];
+
       // State Management
       let categories = defaultCategories.slice();
       let categoryImages = {};
       let products = starterProducts.slice();
       let partners = starterPartners.slice();
       let heroSlides = starterHeroSlides.slice();
+      let blogPosts = starterBlogPosts.slice();
       let selectedCategory = "All";
       let activeHeroIndex = 0;
       const HERO_SLIDE_DURATION_MS = 2000;
       let editingProductId = null;
       let editingCategoryName = null;
       let editingPartnerIndex = null;
+      let editingBlogIndex = null;
       let currentUploadedImage = "";
 
       window.hdpeductSetSharedCategories = rows => {
         const categoryRows = rows.map(row => typeof row === "string" ? { name: row } : row);
         categories = [...new Set([
           ...categoryRows.map(row => row.name).filter(Boolean),
+          ...categories,
           ...products.map(product => product.category).filter(Boolean)
         ])];
         categoryImages = Object.fromEntries(categoryRows
@@ -3604,6 +3847,19 @@
         heroSlides = sharedSlides;
         activeHeroIndex = 0;
         renderHero();
+      };
+      window.hdpeductSetSharedBlogPosts = sharedPosts => {
+        blogPosts = sharedPosts.map(post => ({
+          id: post.id || `blog-${Date.now()}`,
+          title: post.title || "",
+          category: post.category || "Project Update",
+          status: post.status || "Upcoming",
+          content: post.content || "",
+          image: post.image || "",
+          date: post.date || ""
+        }));
+        renderBlog();
+        if ($("#adminDashboardView").classList.contains("open")) renderBlogAdmin();
       };
 
       // Restore LocalStorage
@@ -3632,6 +3888,11 @@
         if (savedPartners) {
           const parsed = JSON.parse(savedPartners);
           if (Array.isArray(parsed)) partners = parsed;
+        }
+        const savedBlogPosts = localStorage.getItem("hdpeduct-blog-posts");
+        if (savedBlogPosts) {
+          const parsed = JSON.parse(savedBlogPosts);
+          if (Array.isArray(parsed)) blogPosts = parsed;
         }
       } catch (_) {}
 
@@ -3725,6 +3986,22 @@
       $("#mobileMenuBtn").addEventListener("click", () => $("#navMenu").classList.toggle("open"));
       $$("#navMenu a").forEach(a => a.addEventListener("click", () => $("#navMenu").classList.remove("open")));
 
+      // Products dropdown: close on any outside click, on link selection, or on Escape.
+      const navDropdown = $(".nav-dropdown");
+      if (navDropdown) {
+        document.addEventListener("click", event => {
+          if (!navDropdown.open) return;
+          if (event.target.closest(".nav-dropdown")) {
+            if (event.target.closest("#headerCategoryDropdown a")) navDropdown.removeAttribute("open");
+            return;
+          }
+          navDropdown.removeAttribute("open");
+        });
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") navDropdown.removeAttribute("open");
+        });
+      }
+
       // Admin Login
       $("#adminLoginForm").addEventListener("submit", async e => {
         e.preventDefault();
@@ -3816,6 +4093,23 @@
         renderHero();
       }, HERO_SLIDE_DURATION_MS);
 
+      // Per-category line icons matched to each classification title.
+      const categoryIconSVG = cat => {
+        const t = String(cat || "").toLowerCase();
+        const wrap = inner => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${inner}</svg>`;
+        if (t.includes("corrugat")) return wrap(`<path d="M3 12c1.8-3.6 3.6-3.6 5.4 0s3.6 3.6 5.4 0 3.6-3.6 5.4 0"/><path d="M3 8v8M21 8v8"/>`);
+        if (t.includes("microduct")) return wrap(`<circle cx="12" cy="12" r="2.3"/><circle cx="17.5" cy="12" r="2.3"/><circle cx="14.8" cy="16.8" r="2.3"/><circle cx="9.2" cy="16.8" r="2.3"/><circle cx="6.5" cy="12" r="2.3"/><circle cx="9.2" cy="7.2" r="2.3"/><circle cx="14.8" cy="7.2" r="2.3"/>`);
+        if (t.includes("miniduct") || t.includes("mini duct")) return wrap(`<rect x="3" y="5" width="15" height="4"/><rect x="3" y="10" width="18" height="4"/><rect x="3" y="15" width="12" height="4"/>`);
+        if (t.includes("main duct") || t.includes("mainduct")) return wrap(`<rect x="2.5" y="8" width="14" height="8"/><ellipse cx="18.5" cy="12" rx="2.5" ry="4"/><path d="M6 12h8"/>`);
+        if (t.includes("warning") || t.includes("tape")) return wrap(`<path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5"/><path d="M12 17.4v.2"/>`);
+        if (t.includes("spacer")) return wrap(`<rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/>`);
+        if (t.includes("rope")) return wrap(`<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.6"/>`);
+        if (t.includes("accessor") || t.includes("fitting") || t.includes("cap") || t.includes("plug")) return wrap(`<path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3z"/><circle cx="12" cy="12" r="3"/>`);
+        if (t.includes("telecom") || t.includes("infra") || t.includes("service") || t.includes("fiber") || t.includes("fibre")) return wrap(`<path d="M9.5 21L12 12.5 14.5 21"/><path d="M7 21h10"/><circle cx="12" cy="9.5" r="1.4" fill="currentColor" stroke="none"/><path d="M8.6 6.4a4.8 4.8 0 0 0 0 6.2M15.4 6.4a4.8 4.8 0 0 1 0 6.2"/>`);
+        if (t.includes("equipment") || t.includes("machine") || t.includes("tool")) return wrap(`<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>`);
+        return "⚙";
+      };
+
       // Categories Grid
       function renderCategories() {
         $("#categoryGrid").innerHTML = categories.map(cat => {
@@ -3824,7 +4118,7 @@
           <div class="category-card" data-cat="${escapeHTML(cat)}">
             <div class="category-icon">${image
               ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">`
-              : "⚙"}</div>
+              : categoryIconSVG(cat)}</div>
             <h3>${escapeHTML(cat)}</h3>
           </div>
         `;
@@ -3863,6 +4157,47 @@
             </div>
           `;
         }).join("");
+      }
+
+      function formatBlogDate(value) {
+        if (!value) return "Update";
+        const parsed = new Date(`${value}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) return String(value);
+        return parsed.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      }
+
+      // Blog Grid
+      function renderBlog() {
+        const grid = $("#blogGrid");
+        if (!grid) return;
+        if (!blogPosts.length) {
+          grid.innerHTML = `<div class="blog-empty"><h3>No posts yet</h3><p>New project updates will appear here soon.</p></div>`;
+          return;
+        }
+        grid.innerHTML = blogPosts.map((post, index) => {
+          const image = safeWebUrl(post.image || "");
+          const long = (post.content || "").length > 220;
+          return `
+          <article class="blog-card">
+            <div class="blog-thumb${image ? "" : " fallback"}">
+              <img src="${escapeHTML(image || "Images/hdpeduct-logo-woven.svg")}" alt="${escapeHTML(post.title || "")}" loading="lazy" onerror="this.onerror=null; this.src='Images/hdpeduct-logo-woven.svg';">
+              <span class="blog-status" data-status="${escapeHTML(post.status || "Upcoming")}">${escapeHTML(post.status || "Upcoming")}</span>
+            </div>
+            <div class="blog-info">
+              <div class="blog-meta">${escapeHTML(formatBlogDate(post.date))} · ${escapeHTML(post.category || "Project Update")}</div>
+              <h3>${escapeHTML(post.title || "")}</h3>
+              <p class="blog-content">${escapeHTML(post.content || "")}</p>
+              ${long ? `<button type="button" class="blog-toggle" data-blog-toggle="${index}">Read more</button>` : ""}
+            </div>
+          </article>
+        `;
+        }).join("");
+
+        $$("#blogGrid [data-blog-toggle]").forEach(button => button.addEventListener("click", () => {
+          const card = button.closest(".blog-card");
+          const expanded = card.classList.toggle("expanded");
+          button.textContent = expanded ? "Read less" : "Read more";
+        }));
       }
 
       // Catalogue Grid & Sidebar
@@ -3958,6 +4293,7 @@
         $("#prodCatSelect").innerHTML = categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
         renderCategoriesAdmin();
         renderPartnersAdmin();
+        renderBlogAdmin();
 
         $("#adminProductsTbody").innerHTML = products.map((p, i) => {
           const isSlided = heroSlides.some(s => s.title === p.name);
@@ -4265,6 +4601,90 @@
 
       $("#cancelPartnerEditBtn").addEventListener("click", resetPartnerForm);
 
+      function renderBlogAdmin() {
+        const list = $("#adminBlogList");
+        if (!list) return;
+        list.innerHTML = blogPosts.length ? blogPosts.map((post, index) => `
+            <div class="admin-editor-row">
+              <div class="admin-editor-row-main">
+                <div>
+                  <strong>${escapeHTML(post.title || "Untitled")}</strong>
+                  <small style="display:block; color:var(--primary);">${escapeHTML(post.status || "Upcoming")} · ${escapeHTML(formatBlogDate(post.date))}</small>
+                  <small style="display:block; color:var(--text-muted);">${escapeHTML(post.category || "Project Update")}</small>
+                </div>
+              </div>
+              <div class="admin-editor-actions">
+                <button class="btn btn-outline" type="button" data-edit-blog="${index}">Edit</button>
+                <button class="btn btn-outline" type="button" data-delete-blog="${index}" style="color:#e05244;">Remove</button>
+              </div>
+            </div>
+          `).join("")
+          : `<p style="color:var(--text-muted); font-size:13px;">No blog posts yet. Write your first post above.</p>`;
+
+        $$("[data-edit-blog]").forEach(button => button.addEventListener("click", () => {
+          const index = Number(button.dataset.editBlog);
+          const post = blogPosts[index];
+          if (!post) return;
+          editingBlogIndex = index;
+          $("#blogTitleInput").value = post.title || "";
+          $("#blogStatusSelect").value = post.status || "Upcoming";
+          $("#blogCategoryInput").value = post.category || "";
+          $("#blogDateInput").value = post.date || "";
+          $("#blogImageUrlInput").value = safeWebUrl(post.image || "");
+          $("#blogContentInput").value = post.content || "";
+          $("#saveBlogBtn").textContent = "Save Post";
+          $("#cancelBlogEditBtn").style.display = "inline-flex";
+          $("#blogTitleInput").focus();
+        }));
+
+        $$("[data-delete-blog]").forEach(button => button.addEventListener("click", () => {
+          blogPosts.splice(Number(button.dataset.deleteBlog), 1);
+          editingBlogIndex = null;
+          resetBlogForm();
+          renderBlog();
+          renderBlogAdmin();
+          persistBlogData();
+          showToast("Blog post removed.");
+        }));
+      }
+
+      const resetBlogForm = () => {
+        editingBlogIndex = null;
+        $("#adminBlogForm").reset();
+        $("#saveBlogBtn").textContent = "Publish Post";
+        $("#cancelBlogEditBtn").style.display = "none";
+      };
+
+      $("#adminBlogForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const rawImage = $("#blogImageUrlInput").value.trim();
+        const image = safeWebUrl(rawImage);
+        if (rawImage && !image) {
+          showToast("Enter a valid HTTP or HTTPS image URL.");
+          return;
+        }
+        const post = {
+          id: editingBlogIndex === null
+            ? `blog-${Date.now()}`
+            : (blogPosts[editingBlogIndex]?.id || `blog-${Date.now()}`),
+          title: $("#blogTitleInput").value.trim(),
+          status: $("#blogStatusSelect").value,
+          category: $("#blogCategoryInput").value.trim() || "Project Update",
+          date: $("#blogDateInput").value || new Date().toISOString().slice(0, 10),
+          image,
+          content: $("#blogContentInput").value.trim()
+        };
+        if (editingBlogIndex === null) blogPosts.unshift(post);
+        else blogPosts[editingBlogIndex] = post;
+        resetBlogForm();
+        renderBlog();
+        renderBlogAdmin();
+        persistBlogData();
+        showToast("Blog post saved.");
+      });
+
+      $("#cancelBlogEditBtn").addEventListener("click", resetBlogForm);
+
       $("#prodImageFileInput").addEventListener("change", e => {
         const file = e.target.files[0];
         if (!file) return;
@@ -4345,6 +4765,7 @@
         $("#cancelProdEditBtn").style.display = "none";
         persistData(true);
         renderAdmin();
+        renderCategories();
         renderCatalogue();
         renderHero();
         switchAdminTab("tabProducts");
@@ -4407,6 +4828,19 @@
         }
       }
 
+      function persistBlogData() {
+        try {
+          localStorage.setItem("hdpeduct-blog-posts", JSON.stringify(blogPosts));
+        } catch (_) {}
+
+        if (window.hdpeductPersistBlogPosts) {
+          window.hdpeductPersistBlogPosts(() => blogPosts).catch(error => {
+            console.error("Unable to sync blog posts to Supabase:", error);
+            showToast("Blog sync failed; saved on this device only.");
+          });
+        }
+      }
+
       window.hdpeductProductsLoaded = data => {
         if (!data.length) {
           console.warn("The Supabase products table is empty; keeping the local products.");
@@ -4448,6 +4882,7 @@
       renderCategories();
       renderCatalogue();
       renderPartners();
+      renderBlog();
     })();
   </script>
   <script type="module">
@@ -4566,18 +5001,34 @@
       return remove;
     };
 
+    // Optional columns (added by later migrations) are probed once per load so
+    // writes keep working before those migrations are applied to the project.
+    const optionalColumnCache = {};
+    const tableHasColumn = async (supabase, table, column) => {
+      const key = `${table}.${column}`;
+      if (!(key in optionalColumnCache)) {
+        const { error } = await supabase.from(table).select(column).limit(0);
+        optionalColumnCache[key] = !error;
+      }
+      return optionalColumnCache[key];
+    };
+
+    // Serialize site-content saves: overlapping saves could otherwise race
+    // (an older save finishing last would resurrect just-deleted rows).
+    let siteContentQueue = Promise.resolve();
     window.hdpeductPersistSiteContent = getContent => {
-      return (async () => {
+      const run = siteContentQueue.catch(() => {}).then(async () => {
         const supabase = await supabaseClientPromise;
         const content = getContent();
 
         if (Array.isArray(content.categories)) {
           if (content.categories.length) {
+            const hasCategoryImage = await tableHasColumn(supabase, "categories", "image");
             await supabase.from("categories").upsert(
               content.categories.map((category, index) => ({
                 id: category.name,
                 name: category.name,
-                image: category.image || "",
+                ...(hasCategoryImage ? { image: category.image || "" } : {}),
                 sort_order: index
               })),
               { onConflict: "id" }
@@ -4598,13 +5049,15 @@
 
         if (Array.isArray(content.partners)) {
           if (content.partners.length) {
+            const hasPartnerRole = await tableHasColumn(supabase, "partners", "role");
+            const hasPartnerLink = await tableHasColumn(supabase, "partners", "link");
             await supabase.from("partners").upsert(
               content.partners.map((partner, index) => ({
                 id: `partner-${index + 1}`,
                 name: partner.name,
                 description: partner.description || "",
-                role: partner.role === "Buyer" ? "Buyer" : "Connection",
-                link: partner.link || "",
+                ...(hasPartnerRole ? { role: partner.role === "Buyer" ? "Buyer" : "Connection" } : {}),
+                ...(hasPartnerLink ? { link: partner.link || "" } : {}),
                 sort_order: index
               })),
               { onConflict: "id" }
@@ -4663,7 +5116,9 @@
             { onConflict: "id" }
           ).then(({ error }) => { if (error) throw error; });
         }
-      })();
+      });
+      siteContentQueue = run;
+      return run;
     };
 
     supabaseClientPromise.then(async supabase => {
@@ -4702,6 +5157,60 @@
       if (salesResult.data) window.hdpeductSalesSettings = salesResult.data;
       if (cloudinaryResult.data) window.hdpeductCloudinarySettings = cloudinaryResult.data;
     }).catch(error => console.warn("Unable to load shared site settings:", error));
+
+    // Blog posts: separate chain so a missing table never breaks the rest of the site.
+    supabaseClientPromise.then(async supabase => {
+      const { data, error } = await supabase.from("blog_posts").select("*").order("sort_order");
+      if (error) {
+        console.warn("Blog posts table not available yet (apply the blog migration):", error.message);
+        return;
+      }
+      if (data?.length) {
+        window.hdpeductSetSharedBlogPosts?.(data.map(item => ({
+          id: item.id,
+          title: item.title,
+          category: item.category || "Project Update",
+          status: item.status || "Upcoming",
+          content: item.content || "",
+          image: item.image || "",
+          date: item.post_date || ""
+        })));
+      }
+    }).catch(error => console.warn("Unable to load blog posts:", error));
+
+    window.hdpeductPersistBlogPosts = getPosts => {
+      return (async () => {
+        const supabase = await supabaseClientPromise;
+        const posts = getPosts();
+        if (posts.length) {
+          const { error } = await supabase.from("blog_posts").upsert(
+            posts.map((post, index) => ({
+              id: post.id,
+              title: post.title,
+              category: post.category || "Project Update",
+              status: post.status || "Upcoming",
+              content: post.content || "",
+              image: post.image || "",
+              post_date: post.date || null,
+              sort_order: index
+            })),
+            { onConflict: "id" }
+          );
+          if (error) throw error;
+        }
+        const keptIds = new Set(posts.map(post => post.id));
+        const { data: existingPosts, error: selectError } =
+          await supabase.from("blog_posts").select("id");
+        if (selectError) throw selectError;
+        const removedIds = (existingPosts || [])
+          .map(post => post.id)
+          .filter(id => !keptIds.has(id));
+        if (removedIds.length) {
+          const { error } = await supabase.from("blog_posts").delete().in("id", removedIds);
+          if (error) throw error;
+        }
+      })();
+    };
   </script>
 
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
@@ -4721,10 +5230,11 @@
       const sectionMarks = [
         { el: document.querySelector(".hero-section"), label: "00 COVER" },
         { el: document.getElementById("categories"), label: "01 INDEX" },
-        { el: document.getElementById("catalog"), label: "02 CATALOGUE" },
-        { el: document.getElementById("partners"), label: "03 NETWORK" },
-        { el: document.getElementById("about"), label: "04 DOSSIER" },
-        { el: document.querySelector(".site-footer"), label: "05 COLOPHON" }
+        { el: document.getElementById("blog"), label: "02 PROJECTS" },
+        { el: document.getElementById("catalog"), label: "03 CATALOGUE" },
+        { el: document.getElementById("partners"), label: "04 NETWORK" },
+        { el: document.getElementById("about"), label: "05 DOSSIER" },
+        { el: document.querySelector(".site-footer"), label: "06 COLOPHON" }
       ].filter(mark => mark.el);
 
       const onScroll = () => {
@@ -4819,7 +5329,7 @@
 
       // Reveal static blocks as they enter the viewport.
       const revealTargets = document.querySelectorAll(
-        ".section-header, .catalogue-wrapper, .partner-grid, .about-grid, .values-grid, .footer-grid"
+        ".section-header, .catalogue-wrapper, .partner-grid, .blog-grid, .about-grid, .values-grid, .footer-grid"
       );
       if (!reduceMotion && "IntersectionObserver" in window && revealTargets.length) {
         const revealObserver = new IntersectionObserver(entries => {
