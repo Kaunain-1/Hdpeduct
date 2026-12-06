@@ -1,6 +1,26 @@
 # Hdpeduct Website
 
-The website is a Vite-built static frontend. Supabase provides shared product/site data and administrator authentication; no application server is needed at runtime.
+Vite-built static frontend with Supabase providing shared catalogue/site data and administrator authentication. No application server is needed at runtime. The whole site (markup, styles, and application logic) lives in `index.html`; `utils/supabase.ts` creates the Supabase client.
+
+## Site overview
+
+**Design — "Engineering Dossier":** warm drafting-paper theme (light by default) with a dark blueprint mode, ink typography (Archivo), mono spec labels (IBM Plex Mono), safety orange accents, hard offset shadows, a drafting-sheet page frame, and a **scroll gauge** — a ruler on the right frame edge whose carriage shows live scroll percentage and can be dragged/clicked to jump. The theme toggle in the header is **persisted in `localStorage` (`hdpeduct-theme`)** and re-applied before first paint, so reloads and return visits keep the visitor's choice.
+
+**Sections, in order:**
+
+1. **Hero slider** — auto-advancing slides (arrows, dots, counter) with a fixed-size title box (3 lines) and fixed-height visual card, so switching slides never shifts the layout below.
+2. **01 · Product Classification** — category grid. Each category shows its own line icon matched to its title (microduct bundle, stacked miniducts, main pipe, wrench, warning triangle, hex nut accessories, rope coil, spacer grid, signal tower, corrugated wave); an admin-set image URL overrides the icon.
+3. **02 · Product Catalogue** — sidebar search + category filter with counts, and products inside a **fixed-height scroll box** (740px desktop / 680px tablet / 600px mobile; 3 per row on desktop, 2 on smaller screens) so browsing products never lengthens the page. Every product name/description gets a uniform 2-line box. Details opens a spec modal; Inquire pre-fills the contact form.
+4. **03 · Collaborative Network** — partner ledger rows.
+5. **04 · About / Our Story** — dark chapter with drop-cap story, orange plate, and values grid.
+6. **05 · Blog / Project Journal** — compact cards (date · category, title, short description, status chip: Upcoming/Ongoing/Completed/Announcement, "Read more" expander). Managed from the admin **Blog Posts** tab.
+7. **Footer** — ink colophon with oversized outlined wordmark.
+
+The hazard-striped ticker, scroll-reveal animations, back-to-top button, and the left revision rail (live `section · %` readout) run throughout. The site is fully responsive (verified at 390/360/768px): grids collapse gracefully, the catalogue box scrolls internally, and tables/tabs scroll inside their own containers on mobile.
+
+**Header:** top bar with email, WhatsApp number (orange square WhatsApp-style icon linking to `wa.me`), and location; main nav with Home, Products dropdown (all classifications), About Us, Blog, Contact.
+
+**Logos:** `Images/hdpeduct-logo-woven.svg` (header/footer brand mark), `Images/hdpeduct-logo.svg` (favicon), and the original `Images/logo.png` kept as fallback/product placeholder.
 
 ## Configure Supabase
 
@@ -13,36 +33,68 @@ The website is a Vite-built static frontend. Supabase provides shared product/si
    ```
 
    These are build-time values. The publishable key is delivered to the browser and is not a secret; secure data writes with Supabase Auth and the supplied row-level security policies. Do not commit `.env.local`.
-3. In the Supabase SQL Editor, run [`supabase/migrations/20261110000000_site_data.sql`](./supabase/migrations/20261110000000_site_data.sql).
+3. In the Supabase SQL Editor, run the migrations **in order**:
+   - [`supabase/migrations/20261110000000_site_data.sql`](./supabase/migrations/20261110000000_site_data.sql) — base tables (`products`, `categories`, `partners`, `hero_slides`, `sales_settings`, `cloudinary_settings`, `admin_users`) with public-read / admin-write RLS.
+   - [`supabase/migrations/20261204000000_network_category_metadata.sql`](./supabase/migrations/20261204000000_network_category_metadata.sql) — adds `categories.image`, `partners.role`, `partners.link`.
+   - [`supabase/migrations/20261206120000_blog_posts.sql`](./supabase/migrations/20261206120000_blog_posts.sql) — creates the `blog_posts` table so blog posts sync to the database.
+
+   The frontend tolerates the optional columns/table being absent (it probes for them): category images, partner role/link, and blog DB sync simply stay local until their migrations are applied.
 4. To populate an empty products table with the site's starter catalogue, run [`supabase/seed.sql`](./supabase/seed.sql) in the SQL Editor. It supports both the legacy flat product columns and the JSON-backed schema, and leaves existing product IDs unchanged.
-5. In **Authentication → Users**, create the administrator account using the admin's email and password. Copy that user's UUID and register it in the admin allowlist, replacing the placeholder:
+5. In **Authentication → Users**, create the administrator account (current admin email: `admin@hdpeduct.com`) with a **strong password**, then register it in the admin allowlist:
 
    ```sql
    insert into public.admin_users (user_id)
-   values ('AUTH_USER_UUID');
+   select id from auth.users where email = 'admin@hdpeduct.com'
+   on conflict do nothing;
    ```
 
-   Only users in `admin_users` can change products or site content. Visitors can read the public catalogue and site content. Product changes are saved in Supabase; other devices will show them after the catalogue is refreshed.
-6. Install dependencies and run the local development build:
+   Only users in `admin_users` can change products or site content. Visitors can read the public catalogue and site content. Successful edits sync to Supabase and appear for all visitors after a refresh.
+6. Install dependencies and run the local development server:
 
    ```powershell
    npm install
    npm run dev
    ```
 
-The admin signs in with the Supabase Auth email and password. **Website Editor → Site Data** can update the authenticated account password and manage the optional Cloudinary upload preset. Product, category, partner, homepage-slide, sales, and Cloudinary settings are stored in Supabase; successful edits appear in the catalogue immediately.
+## Admin dashboard
+
+Sign in from the **Admin** button in the header (Supabase Auth email + password; the account must also exist in `admin_users`). Tabs:
+
+- **All Products** — product table with edit/delete and hero-slide toggle.
+- **Classifications** — add/edit/remove categories with optional image URL. Renaming a category reassigns its products; changes update the Products dropdown, classification grid, catalogue sidebar, and product-form dropdown immediately and sync to Supabase.
+- **Collaborative Network** — partner entries (name, relationship, comment, link).
+- **Hero Slides** — homepage banner slides (also manageable by featuring a product).
+- **Blog Posts** — write/edit/delete posts (title, status, category, date, image URL, content) for the public Blog section.
+- **Add / Edit Form** — product editor with image upload (resized to WebP data URL) or direct image URL, category select, and "feature in homepage carousel" option.
+
+Data behaviour:
+
+- On load, shared content is read from Supabase (`products`, `categories`, `partners`, `hero_slides`, `sales_settings`, `cloudinary_settings`, and `blog_posts` when available). Saves are queued so overlapping edits cannot resurrect deleted rows.
+- If Supabase is unreachable or a table is empty/missing, the site falls back to built-in starter data plus browser `localStorage` copies (`hdpeduct-products`, `hdpeduct-categories`, `hdpeduct-partners`, `hdpeduct-hero-slides`, `hdpeduct-blog-posts`). Changes made without a signed-in admin stay on that device only and show a "saved on this device only" toast.
+- Product images can be uploaded files (converted/resized in-browser) or any public image URL (e.g. Cloudinary). `sales_settings` / `cloudinary_settings` rows are loaded and preserved on sync; edit them in the Supabase Table Editor if needed.
 
 ## Build and static hosting
 
-Run `npm run build` to generate `dist/`, then deploy that folder to a static host. Vite uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the build environment when provided, and otherwise falls back to the public values in `.env.example`. The values are embedded into the browser bundle at build time; rebuilding is required after changing them.
+Run `npm run build` to generate `dist/`, then deploy that folder (or the repo) to a static host. Vite uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the build environment when provided, and otherwise falls back to the public values in `.env.example`. The values are embedded into the browser bundle at build time; rebuilding is required after changing them.
 
-For a Render Web Service, set the build command to `npm ci && npm run build` and the start command to `npm start`. The included [`render.yaml`](./render.yaml) configures those commands for Blueprint-based deployments. If the service already exists, update its **Settings → Build & Deploy → Start Command** to `npm start` and redeploy; changing the YAML alone does not update an existing service's dashboard settings. The start script serves the built site on Render's `PORT`; do not use bare `npm run` as the start command because it only lists scripts and exits.
+For a Render Web Service, set the build command to `npm ci && npm run build` and the start command to `npm start`. The included [`render.yaml`](./render.yaml) configures those commands for Blueprint-based deployments. If the service exists, update its **Settings → Build & Deploy → Start Command** to `npm start` and redeploy; changing the YAML alone does not update an existing service's dashboard settings. The start script (`utils/preview-server.js`) serves the built site on Render's `PORT`; do not use bare `npm run` as the start command because it only lists scripts and exits.
 
 Products and images from the previous browser-only version are not migrated automatically. Before switching, export the site data from the old version and import it after Supabase is configured and an administrator is signed in.
 
+## Repository files
+
+- `index.html` — the entire site (markup, CSS design layers, application and admin JavaScript).
+- `utils/supabase.ts` — Supabase client from `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- `utils/preview-server.js` — production static server used by `npm start`.
+- `Images/` — logo files (`logo.png` original, `hdpeduct-logo-woven.svg` brand mark, `hdpeduct-logo.svg` favicon/mark).
+- `supabase/migrations/` — ordered SQL migrations (base schema, category/partner metadata, blog posts).
+- `supabase/seed.sql` — starter catalogue seed.
+- `vite.config.js`, `render.yaml`, `.env.example` — build/host configuration.
+
 ## Security notes
 
-- The Supabase anon key is public by design. Never include a Supabase `service_role` key in frontend code or environment variables prefixed with `VITE_`.
-- Apply the SQL migration and add only trusted Auth user UUIDs to `admin_users`. Row-level security lets anyone read the public website data but limits writes to authorized accounts.
+- The Supabase publishable key is public by design. Never include a `service_role`/secret key in frontend code or in any `VITE_`-prefixed environment variable.
+- Apply all SQL migrations and add only trusted Auth user UUIDs to `admin_users`. Row-level security lets anyone read the public website data but limits writes to authorized accounts.
+- Use a strong, unique admin password (do not reuse sample/test passwords), and rotate it if it was ever shared.
 - Cloudinary unsigned upload presets are public. Restrict allowed formats, size, and folder in Cloudinary; do not put an API secret in this site.
-- Contact and product inquiry forms open the visitor's email application.
+- Contact and product inquiry forms open the visitor's email application (`mailto:`); the top-bar phone number links to WhatsApp (`wa.me`).

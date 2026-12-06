@@ -38,7 +38,7 @@ export default defineConfig(async ({ mode }) => {
     preview: {
       allowedHosts: [renderHostname]
     },
-    publicDir: false,
+    publicDir: "public",
     plugins: [{
       name: "copy-static-site-directories",
       async closeBundle() {

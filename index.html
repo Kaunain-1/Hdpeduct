@@ -4,12 +4,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#efece4">
-  <meta name="description" content="Hdpeduct - Engineered HDPE pipes, telecom microducts, and infrastructure piping solutions across Saudi Arabia and the GCC.">
+  <script>
+    // Restore the visitor's saved theme before first paint (no light flash on reload).
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("hdpeduct-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+          document.documentElement.style.background = savedTheme === "dark" ? "#0c0c0d" : "#efece4";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", savedTheme === "dark" ? "#0c0c0d" : "#efece4");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="Hdpeduct supplies HDPE pipes, HDP ducts, telecom microducts and cable protection ducts across Saudi Arabia and the GCC for FTTx, 5G and utility networks.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://hdpeduct.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hdpeduct">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="HDPE Pipes &amp; HDP Duct Supplier in Saudi Arabia | Hdpeduct">
+  <meta property="og:description" content="Hdpeduct supplies HDPE pipes, HDP ducts, telecom microducts and cable protection ducts across Saudi Arabia and the GCC for FTTx, 5G and utility networks.">
+  <meta property="og:url" content="https://hdpeduct.net/">
+  <meta property="og:image" content="https://hdpeduct.net/Images/logo.png">
+  <meta property="og:image:alt" content="Hdpeduct logo — HDPE pipes and telecom duct solutions">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HDPE Pipes &amp; HDP Duct Supplier in Saudi Arabia | Hdpeduct">
+  <meta name="twitter:description" content="Hdpeduct supplies HDPE pipes, HDP ducts, telecom microducts and cable protection ducts across Saudi Arabia and the GCC for FTTx, 5G and utility networks.">
+  <meta name="twitter:image" content="https://hdpeduct.net/Images/logo.png">
+  <meta name="twitter:image:alt" content="Hdpeduct logo — HDPE pipes and telecom duct solutions">
   <link rel="icon" type="image/svg+xml" href="Images/hdpeduct-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <title>Hdpeduct | HDPE Pipes &amp; Telecom Infrastructure Solutions</title>
+  <title>HDPE Pipes &amp; HDP Duct Supplier in Saudi Arabia | Hdpeduct</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hdpeduct.net/#organization",
+        "name": "Hdpeduct",
+        "url": "https://hdpeduct.net/",
+        "logo": "https://hdpeduct.net/Images/logo.png",
+        "email": "info@hdpeduct.net",
+        "telephone": "+966571209932",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Riyadh",
+          "addressCountry": "SA"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+966571209932",
+          "email": "info@hdpeduct.net",
+          "contactType": "sales",
+          "areaServed": "SA"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hdpeduct.net/#website",
+        "url": "https://hdpeduct.net/",
+        "name": "Hdpeduct",
+        "publisher": { "@id": "https://hdpeduct.net/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://hdpeduct.net/#webpage",
+        "url": "https://hdpeduct.net/",
+        "name": "HDPE Pipes & HDP Duct Supplier in Saudi Arabia | Hdpeduct",
+        "description": "Hdpeduct supplies HDPE pipes, HDP ducts, telecom microducts and cable protection ducts across Saudi Arabia and the GCC for FTTx, 5G and utility networks.",
+        "isPartOf": { "@id": "https://hdpeduct.net/#website" },
+        "about": ["HDPE pipes", "HDP duct", "HDPE telecom duct", "Cable protection duct"],
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
 
   <style>
     /* ========================================================
@@ -335,7 +409,7 @@
       height: 2px;
       background: var(--accent);
     }
-    .hero-content h1 {
+    .hero-content h1, .hero-content .hero-title {
       font-size: clamp(34px, 4.4vw, 52px);
       line-height: 1.15;
       font-weight: 800;
@@ -1148,7 +1222,7 @@
       }
       .footer-meta { justify-content: flex-start; }
       .hero-section { padding: 48px 0 56px; }
-      .hero-content h1 { font-size: clamp(30px, 8vw, 40px); }
+      .hero-content h1, .hero-content .hero-title { font-size: clamp(30px, 8vw, 40px); }
       .hero-content p { font-size: 16px; }
       .hero-visual-card { min-height: 260px; padding: 20px; }
       .hero-visual-art { width: 180px; height: 180px; }
@@ -1688,7 +1762,7 @@
       box-shadow: none;
       animation: v3-blink 2.4s steps(1, end) infinite;
     }
-    .hero-content h1 {
+    .hero-content h1, .hero-content .hero-title {
       font-family: var(--font-display);
       font-size: clamp(38px, 4.8vw, 68px);
       font-weight: 800;
@@ -1708,7 +1782,7 @@
       overflow: hidden;
       height: calc(2.82em + 4px);
     }
-    .hero-content h1::first-letter { color: var(--accent); }
+    .hero-content h1, .hero-content .hero-title::first-letter { color: var(--accent); }
     .hero-content p {
       font-size: clamp(14px, 1.05vw, 16.5px);
       line-height: 1.7;
@@ -3037,6 +3111,19 @@
       color: var(--accent-text);
     }
 
+    /* Screen-reader / crawler-only text (single stable H1 for the page). */
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* ---------- Motion polish: buttery theme + hover transitions ---------- */
     html { scroll-behavior: smooth; }
     body,
@@ -3082,7 +3169,7 @@
       .hero-visual-card { height: 360px; }
       .hero-section::after { right: 0; width: 120px; }
       .hero-stamp { top: -16px; right: 2px; }
-      .hero-content h1 { max-width: 18ch; }
+      .hero-content h1, .hero-content .hero-title { max-width: 18ch; }
       .catalogue-wrapper { grid-template-columns: 1fr; gap: 30px; }
       .catalogue-sidebar { position: static; box-shadow: 6px 6px 0 var(--hard); }
       .catalogue-box { height: 680px; box-shadow: 6px 6px 0 var(--hard); }
@@ -3115,7 +3202,7 @@
       .nav-menu.open > a,
       .nav-menu.open > .nav-dropdown > summary { width: 100%; text-align: left; }
       .hero-section { padding: 44px 0 52px; }
-      .hero-content h1 { font-size: clamp(34px, 9.8vw, 50px); -webkit-line-clamp: 4; line-clamp: 4; height: calc(3.76em + 4px); }
+      .hero-content h1, .hero-content .hero-title { font-size: clamp(34px, 9.8vw, 50px); -webkit-line-clamp: 4; line-clamp: 4; height: calc(3.76em + 4px); }
       .hero-content p { font-size: 14px; -webkit-line-clamp: 3; line-clamp: 3; height: calc(5.1em + 2px); }
       .hero-visual-card { height: 300px; padding: 22px; box-shadow: 6px 6px 0 var(--accent); }
       .hero-visual-card::after { font-size: 6.5px; left: 12px; }
@@ -3166,7 +3253,7 @@
       .detail-modal-body { padding: 22px; }
     }
     @media (max-width: 430px) {
-      .hero-content h1 { font-size: clamp(28px, 9vw, 38px); }
+      .hero-content h1, .hero-content .hero-title { font-size: clamp(28px, 9vw, 38px); }
       .hero-actions .btn { padding: 10px 13px; font-size: 9px; }
       .values-grid { grid-template-columns: 1fr; }
       .hero-metrics { grid-template-columns: 1fr 1fr 1fr; }
@@ -3190,6 +3277,15 @@
 </style>
 </head>
 <body data-theme="light">
+  <script>
+    // Apply the saved theme to <body> immediately, before any content renders.
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("hdpeduct-theme");
+        if (savedTheme === "dark" || savedTheme === "light") document.body.dataset.theme = savedTheme;
+      } catch (e) {}
+    })();
+  </script>
 
   <div class="sheet-frame" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
@@ -3217,7 +3313,7 @@
   <header class="site-header">
     <div class="container header-nav">
       <a href="#home" class="brand-logo" aria-label="Hdpeduct Home">
-        <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" onerror="this.onerror=null; this.src='Images/logo.png';">
+        <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" width="176" height="112" decoding="async" onerror="this.onerror=null; this.src='Images/logo.png';">
         <span>HDP<b>EDUCT</b></span>
       </a>
 
@@ -3229,8 +3325,8 @@
             <a href="#catalog">Full Product Catalogue</a>
           </div>
         </details>
-        <a href="#blog">Blog</a>
         <a href="#about">About Us</a>
+        <a href="#blog">Blog</a>
         <a href="javascript:void(0)" class="open-contact-trigger">Contact</a>
       </nav>
 
@@ -3254,12 +3350,15 @@
   </header>
 
   <main id="home">
+    <h1 class="sr-only">HDPE Pipes, HDP Ducts and Telecom Microduct Solutions</h1>
+    <p class="sr-only">Hdpeduct supplies HDPE pipes, HDP ducts, HDPE telecom microducts and cable protection ducts for infrastructure projects across Saudi Arabia and the GCC.</p>
+
     <!-- Hero Slider -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
           <span class="hero-kicker" id="heroKicker">Saudi Arabia Infrastructure</span>
-          <h1 id="heroTitle">Engineered Piping Solutions for Critical Networks</h1>
+          <div class="hero-title" id="heroTitle" role="heading" aria-level="2">Engineered Piping Solutions for Critical Networks</div>
           <p id="heroDescription">High-strength HDPE conduits, multi-way microducts, and infrastructure accessories engineered to ISO/DIN standards.</p>
           <div class="hero-actions">
             <a class="btn btn-accent" id="heroActionBtn" href="#catalog">View Catalogue <span>↗</span></a>
@@ -3350,22 +3449,9 @@
       </div>
     </section>
 
-    <!-- Blog / Projects Section -->
-    <section class="blog-section" id="blog">
-      <span class="chapter-mark" aria-hidden="true">02</span>
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Project Journal</span>
-          <h2>Upcoming Projects &amp; Updates</h2>
-          <p>New infrastructure projects, site updates, and company announcements from the Hdpeduct team.</p>
-        </div>
-        <div class="blog-grid" id="blogGrid"></div>
-      </div>
-    </section>
-
     <!-- Full Catalogue -->
     <section class="catalogue-section" id="catalog">
-      <span class="chapter-mark" aria-hidden="true">03</span>
+      <span class="chapter-mark" aria-hidden="true">02</span>
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Directory</span>
@@ -3388,6 +3474,7 @@
             </div>
             <div class="catalogue-box" id="catalogueBox" tabindex="0" aria-label="Product catalogue list. Scroll inside this box to browse products.">
               <div class="products-grid" id="catalogueGrid"></div>
+              <noscript><p style="padding:16px; font-size:13px; color:var(--text-muted);">Our catalogue covers HDPE microducts, HDPE miniducts, HDPE main ducts, corrugated ducts, duct accessories and installation equipment. Please enable JavaScript to browse products, or contact us at info@hdpeduct.net.</p></noscript>
             </div>
           </div>
         </div>
@@ -3396,7 +3483,7 @@
 
     <!-- Partners Section -->
     <section class="partner-section" id="partners">
-      <span class="chapter-mark" aria-hidden="true">04</span>
+      <span class="chapter-mark" aria-hidden="true">03</span>
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Collaborative Network</span>
@@ -3409,7 +3496,7 @@
 
     <!-- About Section -->
     <section class="about-section" id="about">
-      <span class="chapter-mark" aria-hidden="true">05</span>
+      <span class="chapter-mark" aria-hidden="true">04</span>
       <div class="container">
         <div class="about-grid">
           <div class="about-text">
@@ -3445,6 +3532,20 @@
         </div>
       </div>
     </section>
+
+    <!-- Blog / Projects Section -->
+    <section class="blog-section" id="blog">
+      <span class="chapter-mark" aria-hidden="true">05</span>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Project Journal</span>
+          <h2>Upcoming Projects &amp; Updates</h2>
+          <p>New infrastructure projects, site updates, and company announcements from the Hdpeduct team.</p>
+        </div>
+        <div class="blog-grid" id="blogGrid"></div>
+        <noscript><p style="padding:16px; font-size:13px; color:var(--text-muted);">Project updates from Hdpeduct — enable JavaScript to read the latest posts, or contact us at info@hdpeduct.net.</p></noscript>
+      </div>
+    </section>
   </main>
 
   <!-- Site Footer -->
@@ -3453,7 +3554,7 @@
       <div class="footer-grid">
         <div class="footer-column">
           <div class="brand-logo" style="margin-bottom:14px;">
-            <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" onerror="this.onerror=null; this.src='Images/logo.png';">
+            <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" width="176" height="112" decoding="async" onerror="this.onerror=null; this.src='Images/logo.png';">
             <span>HDP<b style="color:var(--accent)">EDUCT</b></span>
           </div>
           <p>Engineered HDPE pipes, telecom microducts, and infrastructure piping solutions across Saudi Arabia and the GCC.</p>
@@ -3467,11 +3568,11 @@
         </div>
         <div class="footer-column">
           <h4>Key Categories</h4>
-          <a href="#catalog">HDPE Microducts</a>
-          <a href="#catalog">HDPE Miniducts</a>
-          <a href="#catalog">HDPE Main Ducts</a>
-          <a href="#catalog">Corrugated Ducts</a>
-          <a href="#catalog">Accessories</a>
+          <a href="#catalog" class="footer-cat-link" data-cat="HDPE Microducts">HDPE Microducts</a>
+          <a href="#catalog" class="footer-cat-link" data-cat="HDPE Miniducts">HDPE Miniducts</a>
+          <a href="#catalog" class="footer-cat-link" data-cat="HDPE Main Ducts">HDPE Main Ducts</a>
+          <a href="#catalog" class="footer-cat-link" data-cat="HDPE Corrugated Ducts">HDPE Corrugated Ducts</a>
+          <a href="#catalog" class="footer-cat-link" data-cat="HDPE Duct Accessories">HDPE Duct Accessories</a>
         </div>
         <div class="footer-column">
           <h4>Contact &amp; Location</h4>
@@ -3955,10 +4056,15 @@
       $("#closeDetailModalBtn").addEventListener("click", () => closeModal("#detailModal"));
       $("#detailModal").addEventListener("click", e => { if (e.target === $("#detailModal")) closeModal("#detailModal"); });
 
-      // Theme Switcher
+      // Theme Switcher (persisted: reloads and return visits keep the choice)
       $("#themeToggleBtn").addEventListener("click", () => {
         const next = document.body.dataset.theme === "dark" ? "light" : "dark";
         document.body.dataset.theme = next;
+        document.documentElement.dataset.theme = next;
+        document.documentElement.style.background = next === "dark" ? "#0c0c0d" : "#efece4";
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute("content", next === "dark" ? "#0c0c0d" : "#efece4");
+        try { localStorage.setItem("hdpeduct-theme", next); } catch (_) {}
       });
 
       // Search Bar
@@ -4001,6 +4107,16 @@
           if (event.key === "Escape") navDropdown.removeAttribute("open");
         });
       }
+
+      // Footer category links filter the catalogue, like the Products dropdown.
+      document.addEventListener("click", event => {
+        const link = event.target.closest(".footer-cat-link");
+        if (!link) return;
+        event.preventDefault();
+        selectedCategory = link.dataset.cat;
+        renderCatalogue();
+        document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" });
+      });
 
       // Admin Login
       $("#adminLoginForm").addEventListener("submit", async e => {
@@ -4057,7 +4173,7 @@
         const visualCard = $(".hero-visual-card");
         if (slide.image) {
           visualCard.innerHTML = `
-            <img src="${slide.image}" alt="${slide.title}" style="max-height:240px; max-width:85%; object-fit:contain; border-radius:8px;" onerror="this.onerror=null; this.src='Images/logo.png';">
+            <img src="${escapeHTML(slide.image)}" alt="${escapeHTML(slide.title)}" fetchpriority="high" decoding="async" style="max-height:240px; max-width:85%; object-fit:contain; border-radius:8px;" onerror="this.onerror=null; this.src='Images/logo.png';">
             <span class="hero-tag">${slide.eyebrow}</span>
           `;
         } else {
@@ -4239,7 +4355,7 @@
         $("#catalogueGrid").innerHTML = filtered.map(p => `
           <article class="product-card">
             <div class="product-thumb">
-              <img src="${p.image || 'Images/logo.png'}" alt="${p.name}" onerror="this.onerror=null; this.src='assets/hdpeduct_logo_nobg.png';">
+              <img loading="lazy" decoding="async" src="${p.image || 'Images/logo.png'}" alt="${p.name}" onerror="this.onerror=null; this.src='assets/hdpeduct_logo_nobg.png';">
             </div>
             <div class="product-info">
               <span class="product-category-label">${p.category}</span>
@@ -5230,10 +5346,10 @@
       const sectionMarks = [
         { el: document.querySelector(".hero-section"), label: "00 COVER" },
         { el: document.getElementById("categories"), label: "01 INDEX" },
-        { el: document.getElementById("blog"), label: "02 PROJECTS" },
-        { el: document.getElementById("catalog"), label: "03 CATALOGUE" },
-        { el: document.getElementById("partners"), label: "04 NETWORK" },
-        { el: document.getElementById("about"), label: "05 DOSSIER" },
+        { el: document.getElementById("catalog"), label: "02 CATALOGUE" },
+        { el: document.getElementById("partners"), label: "03 NETWORK" },
+        { el: document.getElementById("about"), label: "04 DOSSIER" },
+        { el: document.getElementById("blog"), label: "05 PROJECTS" },
         { el: document.querySelector(".site-footer"), label: "06 COLOPHON" }
       ].filter(mark => mark.el);
 
