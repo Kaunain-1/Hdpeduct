@@ -7,3 +7,6 @@ dist/
 Thumbs.db
 *.log
 new.zip
+public/catalogue-images/*
+!public/catalogue-images/.gitkeep
+!public/catalogue-images/.htaccess

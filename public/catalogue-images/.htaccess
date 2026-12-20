@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|js)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(webp|png|jpe?g)$">
+  Allow from all
+</FilesMatch>
+
+AddType image/webp .webp

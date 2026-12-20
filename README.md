@@ -1,6 +1,6 @@
 # Hdpeduct Website
 
-Vite-built static frontend with Supabase providing shared catalogue/site data and administrator authentication. No application server is needed at runtime. The whole site (markup, styles, and application logic) lives in `index.html`; `utils/supabase.ts` creates the Supabase client.
+Vite-built frontend with Supabase providing shared catalogue/site data and administrator authentication. Public browsing needs only static hosting; admin picture uploads additionally need the small PHP endpoint included in `public/api/` (for example on Hostinger, where your 20 GB file storage lives). Supabase stores database references only, never image bytes. The whole site (markup, styles, and application logic) lives in `index.html`; `utils/supabase.ts` creates the Supabase client.
 
 ## Site overview
 
@@ -65,17 +65,27 @@ Sign in from the **Admin** button in the header (Supabase Auth email + password;
 - **Collaborative Network** — partner entries (name, relationship, comment, link).
 - **Hero Slides** — homepage banner slides (also manageable by featuring a product).
 - **Blog Posts** — write/edit/delete posts (title, status, category, date, image URL, content) for the public Blog section.
-- **Add / Edit Form** — product editor with image upload (resized to WebP data URL) or direct image URL, category select, and "feature in homepage carousel" option.
+- **Add / Edit Form** — product editor with image upload (resized in the browser, then saved to your external file storage) or an existing image URL/file path, category select, and "feature in homepage carousel" option.
 
 Data behaviour:
 
 - On load, shared content is read from Supabase (`products`, `categories`, `partners`, `hero_slides`, `sales_settings`, `cloudinary_settings`, and `blog_posts` when available). Saves are queued so overlapping edits cannot resurrect deleted rows.
 - If Supabase is unreachable or a table is empty/missing, the site falls back to built-in starter data plus browser `localStorage` copies (`hdpeduct-products`, `hdpeduct-categories`, `hdpeduct-partners`, `hdpeduct-hero-slides`, `hdpeduct-blog-posts`). Changes made without a signed-in admin stay on that device only and show a "saved on this device only" toast.
-- Product images can be uploaded files (converted/resized in-browser) or any public image URL (e.g. Cloudinary). `sales_settings` / `cloudinary_settings` rows are loaded and preserved on sync; edit them in the Supabase Table Editor if needed.
+- Product, category, blog, and hero images are stored as references only: either a site-relative path such as `/catalogue-images/name.webp` returned by the upload endpoint, or an https URL. Embedded `data:` image bytes are rejected before records are written to Supabase or `localStorage`. `sales_settings` / `cloudinary_settings` rows are loaded and preserved on sync; edit them in the Supabase Table Editor if needed.
+
+## Admin image file storage
+
+Admin-uploaded catalogue images are written to the host's filesystem under `catalogue-images/`. The browser resizes uploads to WebP (max 800 px, quality 0.85), sends the binary file to `/api/catalogue-image`, and receives a path such as `/catalogue-images/product-123.webp`. That path — not the image data — is what gets saved in Supabase and `localStorage`.
+
+`public/api/catalogue-image.php` is the production endpoint for PHP-capable hosting such as Hostinger. It verifies the signed-in Supabase admin access token, checks the account email against an allowlist, accepts only WebP/PNG/JPEG up to 8 MB, and writes into `catalogue-images/`. `public/api/catalogue-config.php` contains only public Supabase values and defaults; override them with host environment variables (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ADMIN_EMAILS`) where supported.
+
+Deploy **both** `dist/api/` and `dist/catalogue-images/` with the site. Keep `catalogue-images/.htaccess` in place (no directory listing, no executable scripts, only image files); uploaded images themselves are intentionally gitignored. A purely static host such as Render's static site service cannot run the PHP endpoint — on that host, use "Paste Existing Image URL / File Path" and upload files manually, or deploy the PHP endpoint on the Hostinger account that has the 20 GB storage.
+
+`vite.config.js` includes an equivalent local middleware for `npm run dev` and `npm run preview`, so the same storage flow works locally without PHP.
 
 ## Build and static hosting
 
-Run `npm run build` to generate `dist/`, then deploy that folder (or the repo) to a static host. Vite uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the build environment when provided, and otherwise falls back to the public values in `.env.example`. The values are embedded into the browser bundle at build time; rebuilding is required after changing them.
+Run `npm run build` to generate `dist/`, then deploy that folder (or the repo) to a static host. Vite uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the build environment when provided, and otherwise falls back to the public values in `.env.example`. The values are embedded into the browser bundle at build time; rebuilding is required after changing them. `esbuild` is pinned to `0.28.1` in `package.json` (also via `overrides`), and Vite is configured with `esnext` targets for both production builds and dev dependency pre-bundling so that version transpiles cleanly.
 
 For a Render Web Service, set the build command to `npm ci && npm run build` and the start command to `npm start`. The included [`render.yaml`](./render.yaml) configures those commands for Blueprint-based deployments. If the service exists, update its **Settings → Build & Deploy → Start Command** to `npm start` and redeploy; changing the YAML alone does not update an existing service's dashboard settings. The start script (`utils/preview-server.js`) serves the built site on Render's `PORT`; do not use bare `npm run` as the start command because it only lists scripts and exits.
 
@@ -89,6 +99,7 @@ Products and images from the previous browser-only version are not migrated auto
 - `Images/` — logo files (`logo.png` original, `hdpeduct-logo-woven.svg` brand mark, `hdpeduct-logo.svg` favicon/mark).
 - `supabase/migrations/` — ordered SQL migrations (base schema, category/partner metadata, blog posts).
 - `supabase/seed.sql` — starter catalogue seed.
+- `public/api/` — production PHP upload endpoint and its public configuration; `public/catalogue-images/` — uploaded image storage (gitignored except `.htaccess`/`.gitkeep`).
 - `vite.config.js`, `render.yaml`, `.env.example` — build/host configuration.
 
 ## Security notes
@@ -96,5 +107,6 @@ Products and images from the previous browser-only version are not migrated auto
 - The Supabase publishable key is public by design. Never include a `service_role`/secret key in frontend code or in any `VITE_`-prefixed environment variable.
 - Apply all SQL migrations and add only trusted Auth user UUIDs to `admin_users`. Row-level security lets anyone read the public website data but limits writes to authorized accounts.
 - Use a strong, unique admin password (do not reuse sample/test passwords), and rotate it if it was ever shared.
+- The upload endpoint re-verifies the Supabase access token and email allowlist; keep `catalogue-images/` non-executable and review uploaded files periodically. The Supabase values in `public/api/catalogue-config.php` are publishable values only — never add a `service_role` key there.
 - Cloudinary unsigned upload presets are public. Restrict allowed formats, size, and folder in Cloudinary; do not put an API secret in this site.
 - Contact and product inquiry forms open the visitor's email application (`mailto:`); the top-bar phone number links to WhatsApp (`wa.me`).
