@@ -1230,6 +1230,7 @@
       .nav-menu.open {
         display: flex;
         flex-direction: column;
+        align-items: center;
         position: absolute;
         top: 64px;
         left: 16px;
@@ -1238,7 +1239,26 @@
         padding: 20px;
         border: 1px solid var(--border);
         border-radius: 0 0 var(--radius-md) var(--radius-md);
+        text-align: center;
       }
+      .nav-menu.open > a,
+      .nav-menu.open > .nav-dropdown > summary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+      .nav-menu.open .nav-dropdown { width: 100%; }
+      .nav-menu.open .dropdown-box {
+        position: static;
+        min-width: 0;
+        width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+        border-left: 0;
+        border-right: 0;
+        text-align: center;
+      }
+      .nav-menu.open .dropdown-box a { text-align: center; }
       .mobile-menu-toggle { display: grid; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-bottom {
@@ -3241,9 +3261,21 @@
         border: 1px solid var(--text-main);
         border-radius: 0;
         box-shadow: 6px 6px 0 var(--accent);
+        align-items: center;
+        text-align: center;
       }
       .nav-menu.open > a,
-      .nav-menu.open > .nav-dropdown > summary { width: 100%; text-align: left; }
+      .nav-menu.open > .nav-dropdown > summary { width: 100%; text-align: center; justify-content: center; }
+      .nav-menu.open .nav-dropdown { width: 100%; }
+      .nav-menu.open .dropdown-box {
+        position: static;
+        min-width: 0;
+        width: 100%;
+        margin-top: 6px;
+        box-shadow: none;
+        text-align: center;
+      }
+      .nav-menu.open .dropdown-box a { text-align: center; }
       .hero-section { padding: 30px 0 36px; }
       .hero-content h1, .hero-content .hero-title { font-size: clamp(30px, 8.6vw, 42px); -webkit-line-clamp: 4; line-clamp: 4; height: calc(3.36em + 4px); }
       .hero-content p { font-size: 13.5px; -webkit-line-clamp: 3; line-clamp: 3; height: calc(4.8em + 2px); }
