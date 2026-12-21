@@ -4150,7 +4150,7 @@
       };
 
       // Modal Triggers
-      $(".open-contact-trigger").forEach(btn => btn.addEventListener("click", () => {
+      $$(".open-contact-trigger").forEach(btn => btn.addEventListener("click", () => {
         const form = $("#contactForm");
         if (form && !btn.closest("#detailModal")) { form.dataset.product = ""; }
         openModal("#contactModal");
