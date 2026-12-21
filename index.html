@@ -4323,7 +4323,7 @@
       }, HERO_SLIDE_DURATION_MS);
 
       // Per-category line icons matched to each classification title.
-      const categoryIconSVG = cat => {
+      function categoryIconSVG(cat) {
         const t = String(cat || "").toLowerCase();
         const wrap = inner => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${inner}</svg>`;
         if (t.includes("corrugat")) return wrap(`<path d="M3 12c1.8-3.6 3.6-3.6 5.4 0s3.6 3.6 5.4 0 3.6-3.6 5.4 0"/><path d="M3 8v8M21 8v8"/>`);
@@ -4336,8 +4336,8 @@
         if (t.includes("accessor") || t.includes("fitting") || t.includes("cap") || t.includes("plug")) return wrap(`<path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3z"/><circle cx="12" cy="12" r="3"/>`);
         if (t.includes("telecom") || t.includes("infra") || t.includes("service") || t.includes("fiber") || t.includes("fibre")) return wrap(`<path d="M9.5 21L12 12.5 14.5 21"/><path d="M7 21h10"/><circle cx="12" cy="9.5" r="1.4" fill="currentColor" stroke="none"/><path d="M8.6 6.4a4.8 4.8 0 0 0 0 6.2M15.4 6.4a4.8 4.8 0 0 1 0 6.2"/>`);
         if (t.includes("equipment") || t.includes("machine") || t.includes("tool")) return wrap(`<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>`);
-        return "⚙";
-      };
+        return "&#9633;";
+      }
 
       // Categories Grid
       function renderCategories() {
@@ -5197,7 +5197,7 @@
       const { data, error } = await supabase.from("products").select("*");
 
       if (error) {
-        window.hdpeductProductLoadFailed(error);
+        window.hdpeductProductLoadFailed?.(error);
         return false;
       } else {
         const productData = data || [];
@@ -5249,7 +5249,7 @@
     const productsLoadPromise = supabaseClientPromise
       .then(supabase => loadSupabaseProducts(supabase))
       .catch(error => {
-        window.hdpeductProductLoadFailed(error);
+        window.hdpeductProductLoadFailed?.(error);
         return false;
       });
     window.hdpeductPersistProducts = getProducts => {
