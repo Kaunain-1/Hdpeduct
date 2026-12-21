@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#efece4">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      if (window.emailjs) {
+        emailjs.init({ publicKey: "jCLOPuX3tB8XCT-EN" });
+      }
+    })();
+  </script>
   <script>
     // Restore the visitor's saved theme before first paint (no light flash on reload).
     (function () {
@@ -3714,6 +3722,7 @@
           <label for="contactMessageInput">Project Requirements</label>
           <textarea id="contactMessageInput" required placeholder="Enter pipe size, SDR, or quantities required..."></textarea>
         </div>
+        <div id="contactFormStatus" aria-live="polite" role="status" style="display:none; font-size:12px; margin-bottom:12px; line-height:1.4;"></div>
         <button class="btn btn-accent" type="submit" style="width:100%;">Send Inquiry</button>
       </form>
     </div>
@@ -4506,7 +4515,18 @@
         openModal("#contactModal");
       }
 
-      // Contact Form Submission (Gmail compose + mailto fallback)
+      // Contact Form Submission (EmailJS direct send, Gmail compose fallback)
+      const EMAILJS_SERVICE_ID = "service_xt9gnrf";
+      const EMAILJS_TEMPLATE_ID = "template_0pgnqum";
+
+      function setContactStatus(message, isError = false) {
+        const el = $("#contactFormStatus");
+        if (!el) return;
+        el.textContent = message;
+        el.style.display = message ? "block" : "none";
+        el.style.color = isError ? "#e05244" : "var(--primary)";
+      }
+
       function buildInquiryMail({ name, email, msg, product }) {
         const pageUrl = window.location.href.split("#")[0];
         const subject = product ? `Inquiry: ${product} - Hdpeduct` : `Inquiry from ${name} - Hdpeduct`;
@@ -4527,18 +4547,68 @@
         };
       }
 
-      $("#contactForm").addEventListener("submit", e => {
-        e.preventDefault();
+      window.sendMail = async function sendMail(event) {
+        if (event) event.preventDefault();
+        const form = $("#contactForm");
+        const submitBtn = form?.querySelector('button[type="submit"]');
         const name = $("#contactNameInput").value.trim();
         const email = $("#contactEmailInput").value.trim();
         const msg = $("#contactMessageInput").value.trim();
-        const product = $("#contactForm").dataset.product || "";
+        const product = form.dataset.product || "";
         const mail = buildInquiryMail({ name, email, msg, product });
-        const win = window.open(mail.gmail, "_blank", "noopener");
-        if (!win) window.location.href = mail.mailto;
-        closeModal("#contactModal");
-        showToast(win ? "Opening Gmail with your inquiry..." : "Opening your email app...");
-      });
+
+        if (!name || !email || !msg) {
+          setContactStatus("Please complete your name, email, and requirements.", true);
+          return;
+        }
+        if (!window.emailjs) {
+          setContactStatus("Email service is unavailable. Opening your email app instead...", true);
+          const win = window.open(mail.gmail, "_blank", "noopener");
+          if (!win) window.location.href = mail.mailto;
+          closeModal("#contactModal");
+          showToast(win ? "Opening Gmail with your inquiry..." : "Opening your email app...");
+          return;
+        }
+
+        const params = {
+          name,
+          email,
+          subject: mail.subject,
+          message: msg,
+          product: product || "General inquiry",
+          page: mail.body.match(/Page: (.*)/)?.[1] || window.location.href.split("#")[0]
+        };
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.dataset.originalText = submitBtn.textContent;
+          submitBtn.textContent = "Sending...";
+        }
+        setContactStatus("Sending your inquiry...");
+
+        try {
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+          setContactStatus("Your inquiry has been sent. We will contact you shortly.");
+          showToast("Inquiry sent successfully.");
+          form.reset();
+          form.dataset.product = "";
+          setTimeout(() => closeModal("#contactModal"), 900);
+        } catch (error) {
+          const detail = error?.text || error?.message || "Unknown error";
+          console.error("EmailJS send failed:", error);
+          setContactStatus("Direct send failed. Opening Gmail with your inquiry...", true);
+          const win = window.open(mail.gmail, "_blank", "noopener");
+          if (!win) window.location.href = mail.mailto;
+          showToast(win ? "Opening Gmail with your inquiry..." : "Opening your email app...");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitBtn.dataset.originalText || "Send Inquiry";
+          }
+        }
+      };
+
+      $("#contactForm").addEventListener("submit", window.sendMail);
 
       // Admin Dashboard Management
       function renderAdmin() {
