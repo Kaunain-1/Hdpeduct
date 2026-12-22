@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "hostinger": {
+        "type": "remote",
+        "url": "https://mcp.hostinger.com",
+        "oauth": true,
+        "enabled": true
+      }
+    }
+  }
+}
