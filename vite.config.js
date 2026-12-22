@@ -45,7 +45,7 @@ function detectImageExtension(buffer) {
 function catalogueUploadMiddleware(directory) {
   return async (req, res, next) => {
     const pathname = (req.url || "").split("?")[0];
-    if (pathname !== "/api/catalogue-image") return next();
+    if (pathname !== "/api/catalogue-image" && pathname !== "/api/catalogue-image.php") return next();
     if (req.method !== "POST") return sendJson(res, 405, { error: "POST required." });
 
     const contentType = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();

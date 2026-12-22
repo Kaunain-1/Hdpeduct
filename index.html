@@ -4123,7 +4123,7 @@
         };
         if (token) headers.Authorization = `Bearer ${token}`;
 
-        const response = await fetch("/api/catalogue-image", {
+        const response = await fetch("/api/catalogue-image.php", {
           method: "POST",
           headers,
           body: blob
