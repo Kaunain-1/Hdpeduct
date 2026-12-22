@@ -37,9 +37,18 @@ function hdpeduct_header(string $name): string
 
 function hdpeduct_extension(string $bytes): ?string
 {
-  if (substr($bytes, 0, 4) === 'RIFF' && substr($bytes, 8, 12) === 'WEBP') return '.webp';
+  if (substr($bytes, 0, 4) === 'RIFF' && substr($bytes, 8, 4) === 'WEBP') return '.webp';
   if (substr($bytes, 0, 8) === "\x89PNG\r\n\x1a\n") return '.png';
   if (substr($bytes, 0, 3) === "\xFF\xD8\xFF") return '.jpg';
+
+  // Fallback for valid images whose signature was not matched above.
+  if (function_exists('getimagesizefromstring')) {
+    $info = @getimagesizefromstring($bytes);
+    $mime = is_array($info) ? strtolower((string) ($info['mime'] ?? '')) : '';
+    if ($mime === 'image/webp') return '.webp';
+    if ($mime === 'image/png') return '.png';
+    if ($mime === 'image/jpeg') return '.jpg';
+  }
   return null;
 }
 
@@ -118,7 +127,9 @@ if ($extension === null) hdpeduct_json(415, ['error' => 'Only WebP, PNG and JPEG
 
 $contentType = strtolower(strtok((string) ($_SERVER['CONTENT_TYPE'] ?? $_SERVER['HTTP_CONTENT_TYPE'] ?? ''), ';'));
 $expected = ['.webp' => 'image/webp', '.png' => 'image/png', '.jpg' => 'image/jpeg'];
-if ($contentType !== '' && isset($expected[$extension]) && $contentType !== $expected[$extension]) {
+$aliases = ['image/jpg' => 'image/jpeg'];
+$normalizedType = $aliases[$contentType] ?? $contentType;
+if ($normalizedType !== '' && isset($expected[$extension]) && $normalizedType !== $expected[$extension]) {
   hdpeduct_json(415, ['error' => 'File content does not match the upload type.']);
 }
 
