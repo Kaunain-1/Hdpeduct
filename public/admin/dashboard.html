@@ -1,0 +1,259 @@
+  <!-- Admin Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-window">
+      <button class="modal-close-btn" id="closeLoginModalBtn">Ã—</button>
+      <h3 style="margin-bottom:6px; font-size:20px;">Admin Authentication</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px;">Sign in to edit products, classifications, the collaborative network, and homepage slides.</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminEmailInput">Admin Email</label>
+          <input id="adminEmailInput" type="email" required placeholder="admin@hdpeduct.net">
+        </div>
+        <div class="form-group">
+          <label for="adminPasswordInput">Password</label>
+          <input id="adminPasswordInput" type="password" required placeholder="Enter password">
+        </div>
+        <div id="loginErrorMsg" style="color:#e05244; font-size:12px; margin-bottom:14px;"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-window">
+      <button class="modal-close-btn" id="closeContactModalBtn" aria-label="Close">&times;</button>
+      <h3 style="margin-bottom:6px; font-size:20px;">Inquire / Contact Us</h3>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px;">Reach out directly to our engineering sales department.</p>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="contactNameInput">Your Name</label>
+          <input id="contactNameInput" required placeholder="Full Name">
+        </div>
+        <div class="form-group">
+          <label for="contactEmailInput">Email Address</label>
+          <input id="contactEmailInput" type="email" required placeholder="name@company.com">
+        </div>
+        <div class="form-group">
+          <label for="contactMessageInput">Project Requirements</label>
+          <textarea id="contactMessageInput" required placeholder="Enter pipe size, SDR, or quantities required..."></textarea>
+        </div>
+        <div id="contactFormStatus" aria-live="polite" role="status" style="display:none; font-size:12px; margin-bottom:12px; line-height:1.4;"></div>
+        <button class="btn btn-accent" type="submit" style="width:100%;">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="detail-modal-window">
+      <button class="modal-close-btn" id="closeDetailModalBtn" aria-label="Close">&times;</button>
+      <div class="detail-modal-media">
+        <img id="detailImg" src="Images/logo.png" alt="" onerror="this.onerror=null; this.src='assets/hdpeduct_logo_nobg.png';">
+      </div>
+      <div class="detail-modal-body">
+        <span id="detailCat" style="font-size:11px; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:6px;"></span>
+        <h2 id="detailName" style="font-size:22px; margin-bottom:14px; line-height:1.3;"></h2>
+        <p id="detailDesc" style="color:var(--text-muted); font-size:14px; margin-bottom:24px; flex:1; overflow-y:auto; max-height:220px;"></p>
+        <button class="btn btn-accent" id="detailInquireBtn" type="button">Request Quotation &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin View Dashboard -->
+  <div class="admin-dashboard-view" id="adminDashboardView">
+    <header class="admin-nav-bar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:18px; font-weight:800; color:var(--text-main);">HDP<b>EDUCT</b> Website Editor</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" id="closeAdminViewBtn" type="button">&#8592; Back to Site</button>
+        <button class="btn btn-accent" id="adminLogoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h2 style="font-size:26px;">Dashboard Overview</h2>
+          <p style="color:var(--text-muted); font-size:14px;">Manage the product catalogue, classifications, collaborative network, homepage slides, and blog posts.</p>
+        </div>
+        <button class="btn btn-accent" id="adminAddProductModalTrigger" type="button">ï¼‹ Add New Product</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="tabProducts" type="button">All Products</button>
+        <button class="admin-tab" data-tab="tabCategories" type="button">Classifications</button>
+        <button class="admin-tab" data-tab="tabPartners" type="button">Collaborative Network</button>
+        <button class="admin-tab" data-tab="tabHero" type="button">Hero Slides</button>
+        <button class="admin-tab" data-tab="tabBlog" type="button">Blog Posts</button>
+        <button class="admin-tab" data-tab="tabAdd" type="button">Add / Edit Form</button>
+      </div>
+
+      <!-- Tab: All Products -->
+      <div class="admin-panel active" id="tabProducts">
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th style="text-align:center;">Hero Slide</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Product Classifications -->
+      <div class="admin-panel" id="tabCategories">
+        <div class="admin-editor-card">
+          <h3>Product Classifications</h3>
+          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Add, edit, or remove product categories. Add an image or logo using its public URL.</p>
+          <form id="adminCategoryForm" class="admin-editor-form">
+            <div class="form-group">
+              <label for="categoryNameInput">Classification Name</label>
+              <input id="categoryNameInput" required maxlength="80" placeholder="e.g. Fiber Optic Products">
+            </div>
+            <div class="form-group">
+              <label for="categoryImageUrlInput">Image / Logo URL (optional)</label>
+              <input id="categoryImageUrlInput" type="url" placeholder="https://example.com/logo.png">
+            </div>
+            <div class="admin-editor-actions">
+              <button class="btn btn-primary" type="submit" id="saveCategoryBtn">Add Classification</button>
+              <button class="btn btn-outline" type="button" id="cancelCategoryEditBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+          <div class="admin-editor-list" id="adminCategoriesList"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Collaborative Network -->
+      <div class="admin-panel" id="tabPartners">
+        <div class="admin-editor-card">
+          <h3>Collaborative Network</h3>
+          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Manage connections and buyers. Add a public link and a short comment for each entry.</p>
+          <form id="adminPartnerForm" class="admin-editor-form">
+            <div class="form-group">
+              <label for="partnerNameInput">Name</label>
+              <input id="partnerNameInput" required maxlength="100" placeholder="Company or organization">
+            </div>
+            <div class="form-group">
+              <label for="partnerRoleSelect">Relationship</label>
+              <select id="partnerRoleSelect" required>
+                <option value="Connection">Connection</option>
+                <option value="Buyer">Buyer</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="partnerDescriptionInput">Comment</label>
+              <textarea id="partnerDescriptionInput" maxlength="300" placeholder="A short note about this connection or buyer"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="partnerLinkInput">Website / Profile Link (optional)</label>
+              <input id="partnerLinkInput" type="url" placeholder="https://example.com">
+            </div>
+            <div class="admin-editor-actions">
+              <button class="btn btn-primary" type="submit" id="savePartnerBtn">Add to Network</button>
+              <button class="btn btn-outline" type="button" id="cancelPartnerEditBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+          <div class="admin-editor-list" id="adminPartnersList"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Hero Slides -->
+      <div class="admin-panel" id="tabHero">
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px;">
+          <h3 style="margin-bottom:16px;">Active Homepage Banner Slides</h3>
+          <div id="adminHeroSlidesContainer"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Blog Posts -->
+      <div class="admin-panel" id="tabBlog">
+        <div class="admin-editor-card">
+          <h3>Blog Posts</h3>
+          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Write project updates and announcements for the Blog section. Add an image using its public URL (optional).</p>
+          <form id="adminBlogForm" class="admin-editor-form">
+            <div class="form-group full-width">
+              <label for="blogTitleInput">Post Title</label>
+              <input id="blogTitleInput" required maxlength="120" placeholder="e.g. Riyadh FTTH Microduct Rollout â€” Phase 2">
+            </div>
+            <div class="form-group">
+              <label for="blogStatusSelect">Status</label>
+              <select id="blogStatusSelect" required>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Announcement">Announcement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="blogCategoryInput">Category</label>
+              <input id="blogCategoryInput" maxlength="60" placeholder="e.g. Upcoming Project">
+            </div>
+            <div class="form-group">
+              <label for="blogDateInput">Date</label>
+              <input id="blogDateInput" type="date">
+            </div>
+            <div class="form-group">
+              <label for="blogImageUrlInput">Image URL (optional)</label>
+              <input id="blogImageUrlInput" type="url" placeholder="https://example.com/project.jpg">
+            </div>
+            <div class="form-group full-width">
+              <label for="blogContentInput">Post Content</label>
+              <textarea id="blogContentInput" required maxlength="4000" rows="5" placeholder="Write the update, project details, timelines..."></textarea>
+            </div>
+            <div class="admin-editor-actions">
+              <button class="btn btn-primary" type="submit" id="saveBlogBtn">Publish Post</button>
+              <button class="btn btn-outline" type="button" id="cancelBlogEditBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+          <div class="admin-editor-list" id="adminBlogList"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Add / Edit Product -->
+      <div class="admin-panel" id="tabAdd">
+        <form id="adminProductForm" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:28px; max-width:680px;">
+          <h3 id="adminFormHeading" style="margin-bottom:20px;">Add New Product</h3>
+          <div class="form-group">
+            <label for="prodNameInput">Product Name</label>
+            <input id="prodNameInput" required placeholder="e.g. HDPE Micro Duct 12/08 mm">
+          </div>
+          <div class="form-group">
+            <label for="prodCatSelect">Category</label>
+            <select id="prodCatSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label for="prodDescInput">Product Description</label>
+            <textarea id="prodDescInput" required placeholder="Detailed specifications, dimensions, pressure rating..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="prodImageFileInput">Upload Product Picture (JPG, PNG, WebP)</label>
+            <input id="prodImageFileInput" type="file" accept="image/*" style="padding:8px;">
+            <div style="margin-top:8px; display:flex; align-items:center; gap:12px;">
+              <img id="prodImagePreview" src="Images/logo.png" alt="Preview" style="width:64px; height:64px; object-fit:contain; border:1px solid var(--border); border-radius:6px; background:var(--bg); padding:4px; display:none;">
+              <button type="button" id="removeProdImageBtn" class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#e05244; display:none;">Remove Picture</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prodImageUrlInput">Or Paste Existing Image URL / File Path</label>
+            <input id="prodImageUrlInput" type="text" placeholder="https://... or /catalogue-images/image.webp">
+          </div>
+          <div class="form-group" style="display:flex; gap:12px; align-items:center;">
+            <input id="prodSlideCheck" type="checkbox" style="width:18px; height:18px;">
+            <label for="prodSlideCheck" style="margin:0; cursor:pointer;">Also feature in homepage carousel</label>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:20px;">
+            <button class="btn btn-primary" type="submit" id="saveProdBtn">Save Product</button>
+            <button class="btn btn-outline" id="cancelProdEditBtn" type="button" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,145 @@
+{
+  "domain": "https://hdpeducts.com",
+  "categories": [
+    "HDPE Microducts",
+    "HDPE Miniducts",
+    "HDPE Main Ducts",
+    "HDPE Corrugated Ducts",
+    "HDPE Duct Accessories",
+    "On Site Equipments",
+    "Warning Tapes",
+    "Telecom Infra Services",
+    "Rope",
+    "Plastic Pipe Spacer"
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "Hdpe Pipe Fitting Machines",
+      "category": "On Site Equipments",
+      "description": "Heavy-duty butt fusion and electrofusion jointing machines for telecom and water infrastructure."
+    },
+    {
+      "id": "p2",
+      "name": "Compression End Cap HDPE 20mm",
+      "category": "HDPE Duct Accessories",
+      "description": "Precision compression end cap preventing debris and moisture ingress in active fiber conduit networks."
+    },
+    {
+      "id": "p3",
+      "name": "HDPE Pipe 110mm PN 16",
+      "category": "HDPE Main Ducts",
+      "description": "High-density polyethylene main duct with high ring stiffness for direct buried municipal applications."
+    },
+    {
+      "id": "p4",
+      "name": "PVC Elbow 90°",
+      "category": "HDPE Duct Accessories",
+      "description": "Engineered 90-degree smooth curve bend designed for friction-free cable pulling."
+    },
+    {
+      "id": "p5",
+      "name": "Fiber Optic Cable",
+      "category": "Telecom Infra Services",
+      "description": "Single-mode ITU-T G.652D optical fiber cable optimized for air-blown microduct deployment."
+    },
+    {
+      "id": "p6",
+      "name": "PPR Pipe 32mm",
+      "category": "HDPE Main Ducts",
+      "description": "Polypropylene random copolymer piping designed for industrial fluid conveyance and heavy conduit runs."
+    },
+    {
+      "id": "p7",
+      "name": "Micro Duct 2 Way 12/08 mm",
+      "category": "HDPE Microducts",
+      "description": "Dual pathway microduct with low-friction ribbed inner lining for long-distance blown-fiber scalability."
+    },
+    {
+      "id": "p8",
+      "name": "HDPE PE100 Mini Duct Full Orange 20/16 mm",
+      "category": "HDPE Miniducts",
+      "description": "High-visibility orange PE100 mini duct ideal for last-mile FTTx connectivity."
+    },
+    {
+      "id": "p9",
+      "name": "HDPE PE100 Duct 20/16 mm SDR 11 PN 16",
+      "category": "HDPE Miniducts",
+      "description": "Heavy-duty UV stabilized duct designed for rocky trenches and challenging soil conditions."
+    },
+    {
+      "id": "p10",
+      "name": "HDPE PE100 Main Duct 90 mm PN 10",
+      "category": "HDPE Main Ducts",
+      "description": "Structural conduit providing robust channel protection for multiple subducts."
+    },
+    {
+      "id": "p11",
+      "name": "Drum Roller for Microduct Rolls",
+      "category": "On Site Equipments",
+      "description": "Heavy-duty drum roller for smooth microduct roll handling on installation sites."
+    },
+    {
+      "id": "p12",
+      "name": "Warning Tape STC",
+      "category": "Warning Tapes",
+      "description": "High-visibility underground warning tape for telecom and utility trench identification."
+    },
+    {
+      "id": "p13",
+      "name": "Microduct End Cap 12/08MM",
+      "category": "HDPE Duct Accessories",
+      "description": "Watertight and dustproof end cap for microduct protection."
+    },
+    {
+      "id": "p14",
+      "name": "PP Rope 3 mm x 1000 Metre",
+      "category": "Rope",
+      "description": "High-tensile polypropylene pulling rope, 3 mm by 1000 metres."
+    },
+    {
+      "id": "p15",
+      "name": "Plastic Spacer 20 mm 5 Way Base",
+      "category": "Plastic Pipe Spacer",
+      "description": "Five-way modular plastic pipe spacer base for multi-duct trench alignment."
+    },
+    {
+      "id": "p16",
+      "name": "Duct End Plug 25mm",
+      "category": "Telecom Infra Services",
+      "description": "Expandable rubber and polymer end plug for sealing telecom ducts."
+    },
+    {
+      "id": "p17",
+      "name": "HDPE - CD 110 mm with 5 Subducts 33/28 mm (PECD)",
+      "category": "HDPE Corrugated Ducts",
+      "description": "Double-wall corrugated outer duct pre-installed with five 33/28 mm subducts."
+    }
+  ],
+  "posts": [
+    {
+      "id": "blog-1",
+      "title": "Riyadh FTTH Microduct Rollout – Phase 2",
+      "category": "Upcoming Project",
+      "status": "Upcoming",
+      "date": "2027-01-15",
+      "content": "Hdpeduct is preparing HDPE microducts, subduct bundles, and installation accessories for the next phase of Riyadh FTTH expansion. Multi-way microducts will support long-distance air-blown fiber installation across new districts, with staged deliveries planned through 2027."
+    },
+    {
+      "id": "blog-2",
+      "title": "5G Fronthaul Corridor HDPE Works",
+      "category": "Project Update",
+      "status": "Ongoing",
+      "date": "2026-12-01",
+      "content": "Supply is under way for a 5G fronthaul corridor program using high ring-stiffness HDPE main ducts and duct spacers. Installation teams are coordinating trench alignment and subduct placement along highway and metro utility corridors."
+    },
+    {
+      "id": "blog-3",
+      "title": "Eastern Province Industrial HDPE Main Duct Supply",
+      "category": "Upcoming Project",
+      "status": "Upcoming",
+      "date": "2027-02-01",
+      "content": "A new industrial-zone package in the Eastern Province will use corrugated HDPE ducts and PE100 main ducts for utility crossings. Final specifications and delivery scheduling will be confirmed with the project consultants."
+    }
+  ]
+}
