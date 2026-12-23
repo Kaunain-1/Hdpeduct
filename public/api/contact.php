@@ -76,7 +76,6 @@ $body = implode("\n", $lines) . "\n";
 
 $headers = [
   'From: Hdpeduct <' . $fromAddress . '>',
-  'To: ' . $recipient,
   'Reply-To: ' . $email,
   'Content-Type: text/plain; charset=utf-8',
 ];
