@@ -85,7 +85,7 @@ if (!function_exists('mail')) {
   hdpeduct_json(500, ['error' => 'PHP mail support is unavailable.']);
 }
 
-$sent = mail($subject, $body, implode("\r\n", $headers));
+$sent = mail($recipient, $subject, $body, implode("\r\n", $headers));
 if ($sent !== true) {
   hdpeduct_json(500, ['error' => 'Could not send the inquiry.']);
 }
