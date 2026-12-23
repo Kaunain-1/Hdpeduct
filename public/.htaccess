@@ -1,6 +1,0 @@
-# Redirect old domain to the canonical domain (host-conditional; only applies when served as hdpeduct.net)
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteCond %{HTTP_HOST} ^(www\.)?hdpeduct\.net$ [NC]
-  RewriteRule ^(.*)$ https://hdpeducts.com/$1 [R=301,L]
-</IfModule>

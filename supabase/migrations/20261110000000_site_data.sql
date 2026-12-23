@@ -58,7 +58,7 @@ create table if not exists public.hero_slides (
 
 create table if not exists public.sales_settings (
   id smallint primary key default 1 check (id = 1),
-  email text not null default 'info@hdpeduct.net',
+  email text not null default 'info@hdpeducts.com',
   phone text not null default '',
   whatsapp text not null default '',
   address text not null default '',

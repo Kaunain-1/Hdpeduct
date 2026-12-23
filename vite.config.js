@@ -2,7 +2,6 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { defineConfig, loadEnv } from "vite";
-import { generateSeoPages } from "./utils/generate-seo-pages.js";
 
 const staticDirectories = ["Images", "assets"];
 
@@ -143,7 +142,6 @@ export default defineConfig(async ({ mode }) => {
             if (error.code !== "ENOENT") throw error;
           }
         }
-        await generateSeoPages(resolve(process.cwd(), "dist"));
       }
     }]
   };

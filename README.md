@@ -1,6 +1,6 @@
 # Hdpeduct Website
 
-Vite-built frontend with Supabase providing shared catalogue/site data and administrator authentication. Public browsing needs only static hosting; admin picture uploads additionally need the small PHP endpoint included in `public/api/` (for example on Hostinger, where your 20 GB file storage lives). Supabase stores database references only, never image bytes. The whole site (markup, styles, and application logic) lives in `index.html`; `utils/supabase.ts` creates the Supabase client.
+Vite-built frontend with Supabase providing shared catalogue/site data and administrator authentication. Public browsing needs only static hosting; admin picture uploads and the contact form endpoint additionally need the small PHP endpoints included in `public/api/` (for example on Hostinger, where your 20 GB file storage lives). Supabase stores database references only, never image bytes. The whole site (markup, styles, and application logic) lives in `index.html`; `utils/supabase.ts` creates the Supabase client.
 
 ## Site overview
 
@@ -75,13 +75,17 @@ Data behaviour:
 
 ## Admin image file storage
 
-Admin-uploaded catalogue images are written to the host's filesystem under `catalogue-images/`. The browser resizes uploads to WebP (max 800 px, quality 0.85), sends the binary file to `/api/catalogue-image.php`, and receives a path such as `/catalogue-images/product-123.webp`. That path — not the image data — is what gets saved in Supabase and `localStorage`.
+Admin-uploaded catalogue images are written to the host's filesystem under `catalogue-images/`. The browser resizes uploads to WebP (max 800 px, quality 0.85), sends the binary file to `/api/catalogue-image`, and receives a path such as `/catalogue-images/product-123.webp`. That path — not the image data — is what gets saved in Supabase and `localStorage`.
 
 `public/api/catalogue-image.php` is the production endpoint for PHP-capable hosting such as Hostinger. It verifies the signed-in Supabase admin access token, checks the account email against an allowlist, accepts only WebP/PNG/JPEG up to 8 MB, and writes into `catalogue-images/`. `public/api/catalogue-config.php` contains only public Supabase values and defaults; override them with host environment variables (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ADMIN_EMAILS`) where supported.
 
 Deploy **both** `dist/api/` and `dist/catalogue-images/` with the site. Keep `catalogue-images/.htaccess` in place (no directory listing, no executable scripts, only image files); uploaded images themselves are intentionally gitignored. A purely static host such as Render's static site service cannot run the PHP endpoint — on that host, use "Paste Existing Image URL / File Path" and upload files manually, or deploy the PHP endpoint on the Hostinger account that has the 20 GB storage.
 
 `vite.config.js` includes an equivalent local middleware for `npm run dev` and `npm run preview`, so the same storage flow works locally without PHP.
+
+## Contact form endpoint
+
+`public/api/contact.php` is the production endpoint for the contact and product inquiry forms. The contact form in `index.html` submits to `/api/contact.php` with JSON (`name`, `email`, `subject`, `message`, `product`, `page`); the endpoint sends the mail to the Hostinger mailbox address (override with the `CONTACT_RECIPIENT` environment variable, default `info@hdpeducts.com`) using PHP's `mail()`. The mailbox is set up to forward the mail to the owner's address (`infohdpeduct@gmail.com`) while keeping a copy. A purely static host cannot run this endpoint; deploy it on the Hostinger account that has the mailbox.
 
 ## Build and static hosting
 
@@ -99,9 +103,7 @@ Products and images from the previous browser-only version are not migrated auto
 - `Images/` — logo files (`logo.png` original, `hdpeduct-logo-woven.svg` brand mark, `hdpeduct-logo.svg` favicon/mark).
 - `supabase/migrations/` — ordered SQL migrations (base schema, category/partner metadata, blog posts).
 - `supabase/seed.sql` — starter catalogue seed.
-- `public/api/` — production PHP upload endpoint and its public configuration; `public/catalogue-images/` — uploaded image storage (gitignored except `.htaccess`/`.gitkeep`); `public/admin/dashboard.html` — admin-only markup injected into `/admin/`.
-- `data/seo-catalogue.json` — static SEO catalogue and project journal used to prerender clean product, category, blog, About, and Contact pages.
-- `utils/generate-seo-pages.js` — build-time generator for prerendered HTML pages, JSON-LD, and `sitemap.xml`.
+- `public/api/` — production PHP endpoints and their public configuration: catalogue image upload, catalogue config, and the contact form endpoint; `public/catalogue-images/` — uploaded image storage (gitignored except `.htaccess`/`.gitkeep`).
 - `vite.config.js`, `render.yaml`, `.env.example` — build/host configuration.
 
 ## Security notes
@@ -111,8 +113,4 @@ Products and images from the previous browser-only version are not migrated auto
 - Use a strong, unique admin password (do not reuse sample/test passwords), and rotate it if it was ever shared.
 - The upload endpoint re-verifies the Supabase access token and email allowlist; keep `catalogue-images/` non-executable and review uploaded files periodically. The Supabase values in `public/api/catalogue-config.php` are publishable values only — never add a `service_role` key there.
 - Cloudinary unsigned upload presets are public. Restrict allowed formats, size, and folder in Cloudinary; do not put an API secret in this site.
-- Contact and product inquiry forms send directly from the browser through EmailJS to `info@hdpeduct.net` with `hdpepipe10@gmail.com` copied, using `{{email}}` as Reply-To, and fall back to a Gmail compose link only if EmailJS is unavailable/fails. No auto-reply is configured; the top-bar phone number links to WhatsApp (`wa.me`).
-
-## SEO pages and admin route
-
-`npm run build` prerenders crawlable HTML for every catalogued product, category, blog post, plus `/about/`, `/contact/`, and `/admin/`, and writes `dist/sitemap.xml` from `data/seo-catalogue.json` (canonical domain `https://hdpeducts.com`). `public/robots.txt` disallows `/admin` and `/api/`, and `/admin/` carries `<meta name="robots" content="noindex, nofollow">`. The public homepage seeds category, product, partner, and blog cards in raw HTML so crawlers see product names and descriptions without executing JavaScript; the header **Admin** button links to `/admin/`, keeping admin markup off the crawlable homepage.
+- Contact and product inquiry forms submit to the site PHP endpoint `/api/contact.php`, which sends the mail to the Hostinger mailbox `info@hdpeducts.com`; the mailbox forwards the mail to the owner's address (`infohdpeduct@gmail.com`) while keeping a copy. The top-bar phone number links to WhatsApp (`wa.me`).
