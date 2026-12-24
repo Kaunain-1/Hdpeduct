@@ -124,6 +124,7 @@
       --accent: #ef7845;
       --accent-hover: #fa8857;
       --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-scale: 1.18;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 16px;
@@ -149,6 +150,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
+      font-size: calc(16px * var(--font-scale));
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
@@ -176,7 +178,7 @@
       padding: 10px 22px;
       border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       transition: all 0.2s ease;
       cursor: pointer;
     }
@@ -213,7 +215,7 @@
     }
     .section-header .eyebrow {
       color: var(--accent);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -221,14 +223,14 @@
       margin-bottom: 6px;
     }
     .section-header h2 {
-      font-size: clamp(32px, 4vw, 44px);
+      font-size: calc(clamp(32px, 4vw, 44px) * var(--font-scale));
       letter-spacing: -0.02em;
       color: var(--text-main);
       margin-bottom: 8px;
     }
     .section-header p {
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       max-width: 600px;
       margin: 0 auto;
     }
@@ -239,7 +241,7 @@
     .topbar {
       background: #060d16;
       border-bottom: 1px solid #162433;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       padding: 8px 0;
       color: #a5b9c7;
     }
@@ -283,7 +285,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 20px;
+      font-size: calc(20px * var(--font-scale));
       font-weight: 800;
       letter-spacing: -0.04em;
     }
@@ -300,7 +302,7 @@
       display: flex;
       align-items: center;
       gap: 28px;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -336,7 +338,7 @@
     .dropdown-box a {
       padding: 8px 12px;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       color: var(--text-main);
     }
     .dropdown-box a:hover {
@@ -420,7 +422,7 @@
       align-items: center;
       gap: 8px;
       color: var(--accent);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -433,7 +435,7 @@
       background: var(--accent);
     }
     .hero-content h1, .hero-content .hero-title {
-      font-size: clamp(34px, 4.4vw, 52px);
+      font-size: calc(clamp(34px, 4.4vw, 52px) * var(--font-scale));
       line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.03em;
@@ -441,7 +443,7 @@
     }
     .hero-content p {
       color: var(--text-muted);
-      font-size: 17px;
+      font-size: calc(17px * var(--font-scale));
       margin-bottom: 28px;
       max-width: 520px;
     }
@@ -505,7 +507,7 @@
       stroke-linejoin: round;
     }
     .hero-count {
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       color: var(--text-muted);
       font-weight: 700;
     }
@@ -545,7 +547,7 @@
     .hero-tag {
       position: absolute;
       bottom: 20px;
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale));
       font-weight: 700;
       color: var(--text-muted);
       letter-spacing: 0.12em;
@@ -591,7 +593,7 @@
       color: var(--primary);
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: calc(24px * var(--font-scale));
       margin-bottom: 14px;
     }
     .category-icon img {
@@ -600,7 +602,7 @@
       object-fit: contain;
     }
     .category-card h3 {
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       font-weight: 700;
       color: var(--text-main);
     }
@@ -646,7 +648,7 @@
       left: 12px;
       background: var(--accent);
       color: #fff;
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       font-weight: 700;
       text-transform: uppercase;
       padding: 3px 8px;
@@ -660,21 +662,21 @@
       flex: 1;
     }
     .product-category-label {
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale));
       font-weight: 700;
       text-transform: uppercase;
       color: var(--primary);
       margin-bottom: 6px;
     }
     .product-info h3 {
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale));
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 8px;
       line-height: 1.35;
     }
     .product-info p {
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       color: var(--text-muted);
       margin-bottom: 16px;
       flex: 1;
@@ -724,7 +726,7 @@
       border-radius: var(--radius-sm);
       background: var(--bg);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       outline: none;
     }
     .catalogue-search input:focus {
@@ -737,7 +739,7 @@
       transform: translateY(-50%);
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale));
     }
     .catalogue-cat-list {
       display: flex;
@@ -750,14 +752,14 @@
       align-items: center;
       padding: 8px 12px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       font-weight: 600;
       color: var(--text-muted);
       text-align: left;
       transition: all 0.2s ease;
     }
     .cat-btn span {
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale));
       opacity: 0.7;
     }
     .cat-btn:hover {
@@ -774,7 +776,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       color: var(--text-muted);
     }
 
@@ -799,12 +801,12 @@
     }
     .partner-card strong {
       display: block;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       color: var(--text-main);
       margin-bottom: 4px;
     }
     .partner-card small {
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       color: var(--text-muted);
     }
     .partner-card .partner-role {
@@ -814,7 +816,7 @@
       border-radius: 99px;
       background: rgba(23, 107, 154, 0.14);
       color: var(--primary);
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -823,7 +825,7 @@
       display: inline-flex;
       margin-top: 12px;
       color: var(--accent);
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       font-weight: 700;
     }
     .category-card,
@@ -855,14 +857,14 @@
       margin-bottom: 60px;
     }
     .about-text h2 {
-      font-size: clamp(32px, 4vw, 44px);
+      font-size: calc(clamp(32px, 4vw, 44px) * var(--font-scale));
       letter-spacing: -0.02em;
       margin-bottom: 18px;
     }
     .about-text p {
       color: var(--text-muted);
       margin-bottom: 14px;
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
     }
     .about-banner {
       background: var(--bg-card);
@@ -873,13 +875,13 @@
       box-shadow: var(--shadow);
     }
     .about-banner h3 {
-      font-size: 28px;
+      font-size: calc(28px * var(--font-scale));
       color: var(--primary);
       margin-bottom: 6px;
     }
     .about-banner span {
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
     }
 
     .values-grid {
@@ -894,12 +896,12 @@
       padding: 24px;
     }
     .value-card h3 {
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale));
       margin-bottom: 8px;
       color: var(--text-main);
     }
     .value-card p {
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       color: var(--text-muted);
     }
 
@@ -911,7 +913,7 @@
       border-top: 1px solid #162433;
       padding: 60px 0 24px;
       color: #9eb1c0;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
     }
     body[data-theme="light"] .site-footer {
       background: #0d1e2e;
@@ -926,7 +928,7 @@
     }
     .footer-column h4 {
       color: #fff;
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       margin-bottom: 16px;
     }
     .footer-column a {
@@ -945,7 +947,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px 24px;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
     }
     .footer-meta {
       display: flex;
@@ -998,7 +1000,7 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      font-size: 22px;
+      font-size: calc(22px * var(--font-scale));
       color: var(--text-muted);
       cursor: pointer;
     }
@@ -1011,7 +1013,7 @@
     }
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       font-weight: 600;
       color: var(--text-main);
       margin-bottom: 6px;
@@ -1044,6 +1046,8 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 1fr 1.2fr;
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
     }
     .detail-modal-media {
       background: var(--bg-surface);
@@ -1089,7 +1093,7 @@
     }
     .admin-tab {
       padding: 10px 18px;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       font-weight: 600;
       color: var(--text-muted);
       border-bottom: 2px solid transparent;
@@ -1109,7 +1113,7 @@
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
     }
     .admin-table th {
       padding: 12px 14px;
@@ -1182,7 +1186,7 @@
       color: #fff;
       padding: 12px 20px;
       border-radius: var(--radius-sm);
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       font-weight: 600;
       box-shadow: var(--shadow);
       display: none;
@@ -1207,6 +1211,17 @@
       .about-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
       .detail-modal-window { grid-template-columns: 1fr; }
+      .detail-modal-window .modal-close-btn {
+        position: sticky;
+        top: 12px;
+        left: auto;
+        right: 12px;
+        margin-left: auto;
+        margin-bottom: -30px;
+        z-index: 5;
+      }
+      .blog-modal-window .detail-modal-media,
+      .blog-modal-window .detail-modal-media img { height: 180px; min-height: 180px; }
     }
     @media (max-width: 760px) {
       .topbar-content {
@@ -1219,13 +1234,13 @@
         gap: 4px 14px;
       }
       .header-nav { height: 64px; }
-      .brand-logo { gap: 8px; font-size: 16px; }
+      .brand-logo { gap: 8px; font-size: calc(16px * var(--font-scale)); }
       .brand-logo img { height: 34px; }
       .header-actions { gap: 6px; flex-shrink: 0; }
       .header-actions .icon-btn { width: 36px; height: 36px; }
       .header-actions .icon-btn,
       .header-actions > .btn { height: 36px; min-height: 36px; }
-      .header-actions > .btn { padding: 0 10px; font-size: 12px; line-height: 1; }
+      .header-actions > .btn { padding: 0 10px; font-size: calc(12px * var(--font-scale)); line-height: 1; }
       .nav-menu { display: none; }
       .nav-menu.open {
         display: flex;
@@ -1267,8 +1282,8 @@
       }
       .footer-meta { justify-content: flex-start; }
       .hero-section { padding: 48px 0 56px; }
-      .hero-content h1, .hero-content .hero-title { font-size: clamp(30px, 8vw, 40px); }
-      .hero-content p { font-size: 16px; }
+      .hero-content h1, .hero-content .hero-title { font-size: calc(clamp(30px, 8vw, 40px) * var(--font-scale)); }
+      .hero-content p { font-size: calc(16px * var(--font-scale)); }
       .hero-visual-card { min-height: 260px; padding: 20px; }
       .hero-visual-art { width: 180px; height: 180px; }
       .categories-section,
@@ -1301,7 +1316,7 @@
       .header-actions .icon-btn { width: 34px; height: 34px; }
       .header-actions .icon-btn,
       .header-actions > .btn { height: 34px; min-height: 34px; }
-      .header-actions > .btn { padding: 0 8px; font-size: 11px; line-height: 1; }
+      .header-actions > .btn { padding: 0 8px; font-size: calc(11px * var(--font-scale)); line-height: 1; }
       .topbar-contact { flex-direction: column; }
       .footer-meta { gap: 8px 12px; }
     }
@@ -1479,7 +1494,7 @@
       background: var(--bg);
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       letter-spacing: 0.32em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -1546,7 +1561,7 @@
       box-shadow: 3px 3px 0 rgba(20, 19, 17, 0.35);
       color: #141311;
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0;
@@ -1577,7 +1592,7 @@
       border: 1px solid var(--text-main);
       padding: 12px 20px;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.13em;
       text-transform: uppercase;
@@ -1649,7 +1664,7 @@
       border-bottom: 0;
       color: #b8b2a6;
       padding: 10px 0;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -1681,7 +1696,7 @@
     .site-header.is-scrolled { box-shadow: none; }
     .header-nav { height: 74px; transition: height 0.2s ease; }
     .site-header.is-scrolled .header-nav { height: 60px; }
-    .brand-logo { gap: 10px; font-size: 18px; letter-spacing: -0.055em; }
+    .brand-logo { gap: 10px; font-size: calc(18px * var(--font-scale)); letter-spacing: -0.055em; }
     .brand-logo img {
       height: 34px;
       filter: none;
@@ -1692,7 +1707,7 @@
     .nav-menu {
       gap: 2px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       letter-spacing: 0.13em;
       text-transform: uppercase;
       font-weight: 500;
@@ -1729,7 +1744,7 @@
     .dropdown-box a {
       border-radius: 0;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 9px 10px;
@@ -1744,7 +1759,7 @@
     }
     .header-actions > .btn {
       padding: 0 14px;
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1763,7 +1778,7 @@
       background: var(--bg);
       padding: 9px 12px;
       font-family: var(--font) ;
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
     }
     .header-search-bar input:focus { border-color: var(--text-main); }
 
@@ -1807,7 +1822,7 @@
       border-radius: 0;
       background: transparent;
       color: var(--text-main);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -1824,7 +1839,7 @@
     }
     .hero-content h1, .hero-content .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(34px, 4.1vw, 58px);
+      font-size: calc(clamp(34px, 4.1vw, 58px) * var(--font-scale));
       font-weight: 800;
       line-height: 0.98;
       letter-spacing: -0.045em;
@@ -1844,7 +1859,7 @@
     }
     .hero-content h1, .hero-content .hero-title::first-letter { color: var(--accent); }
     .hero-content p {
-      font-size: clamp(14px, 1.05vw, 16.5px);
+      font-size: calc(clamp(14px, 1.05vw, 16.5px) * var(--font-scale));
       line-height: 1.6;
       color: var(--text-muted);
       max-width: 54ch;
@@ -1893,7 +1908,7 @@
     .hero-count {
       margin-left: auto;
       padding: 0;
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       letter-spacing: 0.18em;
       color: var(--text-muted);
     }
@@ -1915,7 +1930,7 @@
     .hero-metrics > div::before { content: none; }
     .hero-metrics strong {
       display: block;
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       font-weight: 700;
       letter-spacing: 0.02em;
       text-transform: uppercase;
@@ -1925,7 +1940,7 @@
       display: block;
       margin-top: 3px;
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -1965,7 +1980,7 @@
       bottom: 13px;
       z-index: 2;
       font-family: var(--font-mono);
-      font-size: 7.5px;
+      font-size: calc(7.5px * var(--font-scale));
       letter-spacing: 0.16em;
       color: var(--text-muted);
       background: transparent;
@@ -1987,6 +2002,7 @@
       border: 1px solid var(--border);
       padding: 14px;
     }
+    .hero-visual-card.logo-fallback::after { content: "HDPEDUCT · COMPANY LOGO"; }
     .hero-visual-art {
       position: relative;
       z-index: 1;
@@ -2052,7 +2068,7 @@
       backdrop-filter: none;
       color: var(--text-main);
       font-family: var(--font-mono);
-      font-size: 7.5px;
+      font-size: calc(7.5px * var(--font-scale));
       letter-spacing: 0.12em;
       text-transform: uppercase;
       max-width: 62%;
@@ -2075,14 +2091,14 @@
     }
     .hero-stamp span {
       display: block;
-      font-size: 7.5px;
+      font-size: calc(7.5px * var(--font-scale));
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
     .hero-stamp strong {
       display: block;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       font-weight: 600;
       letter-spacing: 0.08em;
       color: var(--accent);
@@ -2127,7 +2143,7 @@
       align-items: center;
       gap: 30px;
       white-space: nowrap;
-      font-size: 9.5px;
+      font-size: calc(9.5px * var(--font-scale));
       letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--band-text);
@@ -2135,7 +2151,7 @@
     .ticker-group span::after {
       content: "✳";
       color: var(--accent);
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale));
       opacity: 1;
     }
 
@@ -2183,7 +2199,7 @@
       z-index: 0;
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: clamp(70px, 12vw, 166px);
+      font-size: calc(clamp(70px, 12vw, 166px) * var(--font-scale));
       line-height: 0.78;
       letter-spacing: -0.06em;
       color: var(--text-main);
@@ -2218,7 +2234,7 @@
       border-radius: 0;
       background: transparent;
       color: var(--text-main);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -2233,7 +2249,7 @@
     }
     .section-header h2 {
       font-family: var(--font-display);
-      font-size: clamp(31px, 4.1vw, 56px);
+      font-size: calc(clamp(31px, 4.1vw, 56px) * var(--font-scale));
       font-weight: 800;
       line-height: 0.98;
       letter-spacing: -0.04em;
@@ -2246,7 +2262,7 @@
     }
     .section-header p {
       max-width: 54ch;
-      font-size: 14.5px;
+      font-size: calc(14.5px * var(--font-scale));
       line-height: 1.7;
       color: var(--text-muted);
     }
@@ -2280,7 +2296,7 @@
       top: 14px;
       right: 15px;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       letter-spacing: 0.1em;
       color: var(--accent);
       opacity: 1;
@@ -2292,7 +2308,7 @@
       position: absolute;
       right: 14px;
       bottom: 12px;
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       color: currentColor;
       opacity: 0;
       transform: translate(-4px, 4px);
@@ -2319,7 +2335,7 @@
       border: 1px solid currentColor;
       box-shadow: none;
       color: var(--accent);
-      font-size: 19px;
+      font-size: calc(19px * var(--font-scale));
       transition: color 0.2s ease;
     }
     .category-card:hover .category-icon { color: #141311; }
@@ -2327,7 +2343,7 @@
     .category-icon svg { width: 26px; height: 26px; display: block; }
     .category-card h3 {
       font-family: var(--font-display);
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale));
       font-weight: 700;
       line-height: 1.35;
       letter-spacing: 0.01em;
@@ -2353,7 +2369,7 @@
       background: transparent;
       padding: 10px 32px 10px 11px;
       font-family: var(--font);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       transition: border-color 0.18s ease;
     }
     .catalogue-search input:focus {
@@ -2369,7 +2385,7 @@
       border-radius: 0;
       padding: 10px 8px;
       font-family: var(--font);
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--font-scale));
       font-weight: 600;
       color: var(--text-muted);
       border-bottom: 1px solid var(--border);
@@ -2384,7 +2400,7 @@
     .cat-btn.active span { color: var(--accent); opacity: 1; }
     .cat-btn span {
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       opacity: 0.7;
     }
     .catalogue-top-meta {
@@ -2395,14 +2411,14 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       letter-spacing: 0.2em;
       text-transform: uppercase;
     }
     .catalogue-top-meta::before {
       content: "SPEC /";
       color: var(--accent);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
     }
     /* Fixed-height catalogue box: products scroll inside it, the page does not. */
     .catalogue-panel {
@@ -2471,7 +2487,7 @@
       background: var(--bg-card);
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       letter-spacing: 0.12em;
     }
     .product-card:hover {
@@ -2517,14 +2533,14 @@
       border-radius: 0;
       background: none;
       color: var(--accent);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
     }
     .product-info h3 {
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       font-weight: 700;
       letter-spacing: -0.012em;
       line-height: 1.3;
@@ -2538,7 +2554,7 @@
       min-height: 2.6em;
     }
     .product-info p {
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       line-height: 1.6;
       color: var(--text-muted);
       margin-bottom: 11px;
@@ -2552,7 +2568,7 @@
     .product-card-actions { gap: 7px; }
     .product-card-actions .btn {
       padding: 9px 10px;
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--font-scale));
       letter-spacing: 0.1em;
       border-radius: 0;
       box-shadow: none;
@@ -2602,7 +2618,7 @@
       background: var(--accent);
       color: #141311;
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -2612,7 +2628,7 @@
     .blog-info { padding: 15px; display: flex; flex-direction: column; flex: 1; }
     .blog-meta {
       font-family: var(--font-mono);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -2621,14 +2637,14 @@
     }
     .blog-info h3 {
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       font-weight: 700;
       line-height: 1.3;
       letter-spacing: -0.012em;
       margin-bottom: 8px;
     }
     .blog-content {
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--font-scale));
       line-height: 1.65;
       color: var(--text-muted);
       display: -webkit-box;
@@ -2648,20 +2664,54 @@
       background: none;
       color: var(--accent-text);
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
     }
     .blog-toggle:hover { color: var(--accent); }
+    .blog-modal-window .detail-modal-media { padding: 0; overflow: hidden; }
+    .blog-modal-window .detail-modal-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+    }
+    .blog-modal-window .detail-modal-media.fallback img {
+      padding: 36px;
+      object-fit: contain;
+    }
+    .blog-modal-body-meta {
+      font-family: var(--font-mono);
+      font-size: calc(10px * var(--font-scale));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-text, var(--accent));
+      margin-bottom: 8px;
+    }
+    .blog-modal-body h2 {
+      font-family: var(--font-display);
+      font-size: calc(22px * var(--font-scale));
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .blog-modal-text {
+      color: var(--text-muted);
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.75;
+      white-space: pre-wrap;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 280px;
+    }
     .blog-empty {
       grid-column: 1 / -1;
       padding: 40px 20px;
       border: 1px dashed var(--border);
       text-align: center;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
     }
     .footer-column a svg.topbar-wa-icon { vertical-align: -3px; margin-right: 5px; }
 
@@ -2700,7 +2750,7 @@
       border: 1px solid var(--accent);
       border-radius: 0;
       color: var(--accent);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -2708,14 +2758,14 @@
       display: block;
       margin: 0;
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.3;
     }
     .partner-card small {
       display: block;
-      font-size: 12px;
+      font-size: calc(12px * var(--font-scale));
       line-height: 1.55;
       color: var(--text-muted);
     }
@@ -2723,7 +2773,7 @@
       justify-self: end;
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--font-scale));
       letter-spacing: 0.1em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -2763,7 +2813,7 @@
     .about-text .eyebrow { color: var(--accent-text) !important; }
     .about-text h2 {
       font-family: var(--font-display);
-      font-size: clamp(30px, 3.9vw, 50px);
+      font-size: calc(clamp(30px, 3.9vw, 50px) * var(--font-scale));
       font-weight: 800;
       line-height: 0.99;
       letter-spacing: -0.04em;
@@ -2772,7 +2822,7 @@
       color: var(--text-main);
     }
     .about-text p {
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       line-height: 1.75;
       color: var(--text-muted);
       margin-bottom: 14px;
@@ -2827,7 +2877,7 @@
     }
     .about-banner h3 {
       font-family: var(--font-display);
-      font-size: clamp(32px, 4.2vw, 50px);
+      font-size: calc(clamp(32px, 4.2vw, 50px) * var(--font-scale));
       font-weight: 800;
       line-height: 0.9;
       letter-spacing: -0.05em;
@@ -2843,7 +2893,7 @@
       max-width: 240px;
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       letter-spacing: 0.14em;
       text-transform: uppercase;
       line-height: 1.8;
@@ -2870,7 +2920,7 @@
       content: "0" counter(value);
       display: block;
       margin-bottom: 20px;
-      font-size: 9px;
+      font-size: calc(9px * var(--font-scale));
       letter-spacing: 0.16em;
       color: var(--accent);
     }
@@ -2881,14 +2931,14 @@
     }
     .value-card h3 {
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: calc(14px * var(--font-scale));
       font-weight: 700;
       letter-spacing: 0;
       text-transform: uppercase;
       margin-bottom: 7px;
       color: var(--text-main);
     }
-    .value-card p { font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+    .value-card p { font-size: calc(12px * var(--font-scale)); line-height: 1.6; color: var(--text-muted); }
 
     /* ---------- Footer: ink colophon ---------- */
     .site-footer {
@@ -2907,7 +2957,7 @@
     .site-footer::before { content: none; }
     .footer-grid { gap: 34px; margin-bottom: 38px; }
     .footer-column h4 {
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--font-scale));
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -2919,16 +2969,16 @@
       transition: color 0.18s ease;
     }
     .footer-column a:hover { color: var(--accent); transform: none; }
-    .footer-column p { color: #a9a297; font-size: 12.5px; line-height: 1.7; }
+    .footer-column p { color: #a9a297; font-size: calc(12.5px * var(--font-scale)); line-height: 1.7; }
     .footer-bottom {
       border-top: 1px solid rgba(243, 240, 232, 0.16);
       color: #8f887b;
     }
-    .footer-meta { font-size: 11px; }
+    .footer-meta { font-size: calc(11px * var(--font-scale)); }
     .footer-copy-email {
       color: #8f887b;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       letter-spacing: 0.04em;
     }
     .footer-copy-email:hover { color: var(--accent); }
@@ -2937,7 +2987,7 @@
       padding: 0 8px;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(52px, 14.6vw, 218px);
+      font-size: calc(clamp(52px, 14.6vw, 218px) * var(--font-scale));
       line-height: 0.72;
       letter-spacing: -0.05em;
       text-align: center;
@@ -2974,7 +3024,7 @@
       background: transparent;
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: calc(16px * var(--font-scale));
       line-height: 1;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
@@ -2985,7 +3035,7 @@
     }
     .form-group label {
       font-family: var(--font-mono);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--font-scale));
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -2999,7 +3049,7 @@
       background: transparent;
       padding: 11px 12px;
       font-family: var(--font);
-      font-size: 13px;
+      font-size: calc(13px * var(--font-scale));
       color: var(--text-main);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
@@ -3020,7 +3070,7 @@
       top: 12px;
       left: 14px;
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       letter-spacing: 0.18em;
       color: var(--text-muted);
     }
@@ -3035,7 +3085,7 @@
       background: var(--accent);
       color: #141311;
       font-family: var(--font-mono);
-      font-size: 8px;
+      font-size: calc(8px * var(--font-scale));
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -3060,7 +3110,7 @@
     .admin-tab {
       border-radius: 0;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: calc(10px * var(--font-scale));
       letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 11px 15px;
@@ -3078,7 +3128,7 @@
     }
     .admin-table th {
       font-family: var(--font-mono);
-      font-size: 8.5px;
+      font-size: calc(8.5px * var(--font-scale));
       letter-spacing: 0.14em;
       text-transform: uppercase;
       font-weight: 500;
@@ -3102,7 +3152,7 @@
       backdrop-filter: none;
       color: var(--text-main);
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: calc(15px * var(--font-scale));
       box-shadow: 4px 4px 0 var(--accent);
       opacity: 0;
       transform: translateY(12px);
@@ -3119,7 +3169,7 @@
       color: var(--band-text);
       padding: 12px 18px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: calc(11px * var(--font-scale));
       letter-spacing: 0.04em;
       box-shadow: 6px 6px 0 var(--accent);
     }
@@ -3218,7 +3268,7 @@
       .sheet-rail { display: none; }
       .scroll-gauge-ticks::before { width: 15px; }
       .scroll-gauge-ticks::after { width: 20px; }
-      .scroll-gauge-carriage { width: 22px; font-size: 7px; }
+      .scroll-gauge-carriage { width: 22px; font-size: calc(7px * var(--font-scale)); }
       .catalogue-wrapper { grid-template-columns: 230px minmax(0, 1fr); gap: 26px; }
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3240,18 +3290,18 @@
     @media (max-width: 760px) {
       .sheet-frame { inset: 6px; }
       .sheet-frame span { width: 10px; height: 10px; }
-      .topbar { padding: 9px 0; font-size: 10.5px; letter-spacing: 0.08em; }
+      .topbar { padding: 9px 0; font-size: calc(10.5px * var(--font-scale)); letter-spacing: 0.08em; }
       .topbar-content { gap: 3px; }
       .topbar-contact { gap: 3px 12px; }
       .header-nav { height: 62px; }
       .site-header.is-scrolled .header-nav { height: 58px; }
-      .brand-logo { font-size: 15px; }
+      .brand-logo { font-size: calc(15px * var(--font-scale)); }
       .brand-logo img { height: 29px; }
       .header-actions { gap: 5px; }
       .header-actions .icon-btn { width: 34px; height: 34px; }
       .header-actions .icon-btn,
       .header-actions > .btn { height: 34px; min-height: 34px; }
-      .header-actions > .btn { padding: 0 9px; font-size: 9px; line-height: 1; }
+      .header-actions > .btn { padding: 0 9px; font-size: calc(9px * var(--font-scale)); line-height: 1; }
       .nav-menu.open {
         top: 62px;
         left: 10px;
@@ -3277,26 +3327,26 @@
       }
       .nav-menu.open .dropdown-box a { text-align: center; }
       .hero-section { padding: 30px 0 36px; }
-      .hero-content h1, .hero-content .hero-title { font-size: clamp(30px, 8.6vw, 42px); -webkit-line-clamp: 4; line-clamp: 4; height: calc(3.36em + 4px); }
-      .hero-content p { font-size: 13.5px; -webkit-line-clamp: 3; line-clamp: 3; height: calc(4.8em + 2px); }
+      .hero-content h1, .hero-content .hero-title { font-size: calc(clamp(30px, 8.6vw, 42px) * var(--font-scale)); -webkit-line-clamp: 4; line-clamp: 4; height: calc(3.36em + 4px); }
+      .hero-content p { font-size: calc(13.5px * var(--font-scale)); -webkit-line-clamp: 3; line-clamp: 3; height: calc(4.8em + 2px); }
       .hero-visual-card { height: 250px; padding: 18px; box-shadow: 6px 6px 0 var(--accent); }
-      .hero-visual-card::after { font-size: 6.5px; left: 12px; }
+      .hero-visual-card::after { font-size: calc(6.5px * var(--font-scale)); left: 12px; }
       .hero-stamp { display: none; }
-      .hero-tag { font-size: 6.5px; right: 12px; bottom: 8px; }
+      .hero-tag { font-size: calc(6.5px * var(--font-scale)); right: 12px; bottom: 8px; }
       .hero-metrics > div { padding: 11px 9px 0 9px; }
-      .hero-metrics strong { font-size: 11.5px; }
-      .hero-metrics span { font-size: 7px; letter-spacing: 0.08em; }
+      .hero-metrics strong { font-size: calc(11.5px * var(--font-scale)); }
+      .hero-metrics span { font-size: calc(7px * var(--font-scale)); letter-spacing: 0.08em; }
       .signal-ticker { padding: 11px 0; }
       .signal-ticker::before, .signal-ticker::after { width: 34px; }
       .ticker-group { gap: 22px; padding-right: 22px; }
-      .ticker-group span { gap: 22px; font-size: 8.5px; letter-spacing: 0.18em; }
+      .ticker-group span { gap: 22px; font-size: calc(8.5px * var(--font-scale)); letter-spacing: 0.18em; }
       .categories-section, .catalogue-section, .partner-section, .blog-section, .about-section { padding-top: 58px; padding-bottom: 58px; }
       .section-header { margin-bottom: 30px; padding-bottom: 16px; }
-      .chapter-mark { top: 6px; font-size: clamp(66px, 20vw, 110px); }
+      .chapter-mark { top: 6px; font-size: calc(clamp(66px, 20vw, 110px) * var(--font-scale)); }
       .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .category-card { padding: 20px 16px 18px; }
       .category-icon { width: 40px; height: 40px; margin-bottom: 22px; }
-      .category-card h3 { font-size: 11px; }
+      .category-card h3 { font-size: calc(11px * var(--font-scale)); }
       .catalogue-sidebar { padding: 13px; }
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .blog-grid { grid-template-columns: minmax(0, 1fr); }
@@ -3305,10 +3355,10 @@
       .product-thumb { height: 118px; }
       .product-thumb img { max-height: 82px; }
       .product-info { padding: 10px 10px 9px; text-align: left; }
-      .product-info h3 { font-size: 12px; }
-      .product-info p { font-size: 11px; margin-bottom: 9px; }
+      .product-info h3 { font-size: calc(12px * var(--font-scale)); }
+      .product-info p { font-size: calc(11px * var(--font-scale)); margin-bottom: 9px; }
       .product-card-actions { gap: 5px; }
-      .product-card-actions .btn { padding: 7px 4px; font-size: 7.5px; letter-spacing: 0.06em; }
+      .product-card-actions .btn { padding: 7px 4px; font-size: calc(7.5px * var(--font-scale)); letter-spacing: 0.06em; }
       .partner-card {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -3319,7 +3369,7 @@
       .about-grid { gap: 34px; }
       .about-banner { min-height: 190px; padding: 30px 22px; box-shadow: 6px 6px 0 rgba(243, 240, 232, 0.9); }
       .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-wordmark { font-size: clamp(46px, 16vw, 94px); }
+      .footer-wordmark { font-size: calc(clamp(46px, 16vw, 94px) * var(--font-scale)); }
       .footer-grid { gap: 26px; }
       .back-to-top { left: 16px; bottom: 16px; width: 40px; height: 40px; }
       .modal-window { padding: 26px 18px; }
@@ -3328,12 +3378,12 @@
       .detail-modal-body { padding: 22px; }
     }
     @media (max-width: 430px) {
-      .hero-content h1, .hero-content .hero-title { font-size: clamp(26px, 8vw, 34px); }
-      .hero-actions .btn { padding: 10px 13px; font-size: 9px; }
+      .hero-content h1, .hero-content .hero-title { font-size: calc(clamp(26px, 8vw, 34px) * var(--font-scale)); }
+      .hero-actions .btn { padding: 10px 13px; font-size: calc(9px * var(--font-scale)); }
       .values-grid { grid-template-columns: 1fr; }
       .hero-metrics { grid-template-columns: 1fr 1fr 1fr; }
       .hero-metrics span { display: none; }
-      .hero-metrics strong { font-size: 10.5px; padding-top: 2px; }
+      .hero-metrics strong { font-size: calc(10.5px * var(--font-scale)); padding-top: 2px; }
       .about-text > p:first-of-type::first-letter { font-size: 2.8em; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -3551,7 +3601,7 @@
             </div>
             <div class="catalogue-box" id="catalogueBox" tabindex="0" aria-label="Product catalogue list. Scroll inside this box to browse products.">
               <div class="products-grid" id="catalogueGrid"></div>
-              <noscript><p style="padding:16px; font-size:13px; color:var(--text-muted);">Our catalogue covers HDPE microducts, HDPE miniducts, HDPE main ducts, corrugated ducts, duct accessories and installation equipment. Please enable JavaScript to browse products, or contact us at info@hdpeducts.com.</p></noscript>
+              <noscript><p style="padding:16px; font-size: calc(13px * var(--font-scale)); color:var(--text-muted);">Our catalogue covers HDPE microducts, HDPE miniducts, HDPE main ducts, corrugated ducts, duct accessories and installation equipment. Please enable JavaScript to browse products, or contact us at info@hdpeducts.com.</p></noscript>
             </div>
           </div>
         </div>
@@ -3577,7 +3627,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-text">
-            <span class="eyebrow" style="color:var(--accent); font-weight:700; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;">Our Story</span>
+            <span class="eyebrow" style="color:var(--accent); font-weight:700; font-size: calc(12px * var(--font-scale)); letter-spacing:0.12em; text-transform:uppercase;">Our Story</span>
             <h2>Connecting Critical Networks Across Saudi Arabia</h2>
             <p>Hdpeduct delivers high-strength ducting solutions designed specifically for telecommunications, electrical utilities, municipal drainage, and civil cabling developments.</p>
             <p>Built to exceed ISO, DIN, and SDR standards, our conduits withstand extreme Middle Eastern temperatures, soil loads, and environmental stress cracking.</p>
@@ -3620,7 +3670,7 @@
           <p>New infrastructure projects, site updates, and company announcements from the Hdpeduct team.</p>
         </div>
         <div class="blog-grid" id="blogGrid"></div>
-        <noscript><p style="padding:16px; font-size:13px; color:var(--text-muted);">Project updates from Hdpeduct - enable JavaScript to read the latest posts, or contact us at info@hdpeducts.com.</p></noscript>
+        <noscript><p style="padding:16px; font-size: calc(13px * var(--font-scale)); color:var(--text-muted);">Project updates from Hdpeduct - enable JavaScript to read the latest posts, or contact us at info@hdpeducts.com.</p></noscript>
       </div>
     </section>
   </main>
@@ -3676,8 +3726,8 @@
   <div class="modal-overlay" id="loginModal">
     <div class="modal-window">
       <button class="modal-close-btn" id="closeLoginModalBtn">×</button>
-      <h3 style="margin-bottom:6px; font-size:20px;">Admin Authentication</h3>
-      <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px;">Sign in to edit products, classifications, the collaborative network, and homepage slides.</p>
+      <h3 style="margin-bottom:6px; font-size: calc(20px * var(--font-scale));">Admin Authentication</h3>
+      <p style="color:var(--text-muted); font-size: calc(13px * var(--font-scale)); margin-bottom:20px;">Sign in to edit products, classifications, the collaborative network, and homepage slides.</p>
       <form id="adminLoginForm">
         <div class="form-group">
           <label for="adminEmailInput">Admin Email</label>
@@ -3687,7 +3737,7 @@
           <label for="adminPasswordInput">Password</label>
           <input id="adminPasswordInput" type="password" required placeholder="Enter password">
         </div>
-        <div id="loginErrorMsg" style="color:#e05244; font-size:12px; margin-bottom:14px;"></div>
+        <div id="loginErrorMsg" style="color:#e05244; font-size: calc(12px * var(--font-scale)); margin-bottom:14px;"></div>
         <button class="btn btn-primary" type="submit" style="width:100%;">Sign In</button>
       </form>
     </div>
@@ -3697,8 +3747,8 @@
   <div class="modal-overlay" id="contactModal">
     <div class="modal-window">
       <button class="modal-close-btn" id="closeContactModalBtn" aria-label="Close">&times;</button>
-      <h3 style="margin-bottom:6px; font-size:20px;">Inquire / Contact Us</h3>
-      <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px;">Reach out directly to our engineering sales department.</p>
+      <h3 style="margin-bottom:6px; font-size: calc(20px * var(--font-scale));">Inquire / Contact Us</h3>
+      <p style="color:var(--text-muted); font-size: calc(13px * var(--font-scale)); margin-bottom:20px;">Reach out directly to our engineering sales department.</p>
       <form id="contactForm">
         <div class="form-group">
           <label for="contactNameInput">Your Name</label>
@@ -3712,7 +3762,7 @@
           <label for="contactMessageInput">Project Requirements</label>
           <textarea id="contactMessageInput" required placeholder="Enter pipe size, SDR, or quantities required..."></textarea>
         </div>
-        <div id="contactFormStatus" aria-live="polite" role="status" style="display:none; font-size:12px; margin-bottom:12px; line-height:1.4;"></div>
+        <div id="contactFormStatus" aria-live="polite" role="status" style="display:none; font-size: calc(12px * var(--font-scale)); margin-bottom:12px; line-height:1.4;"></div>
         <button class="btn btn-accent" type="submit" style="width:100%;">Send Inquiry</button>
       </form>
     </div>
@@ -3726,10 +3776,25 @@
         <img id="detailImg" src="Images/logo.png" alt="" onerror="this.onerror=null; this.src='assets/hdpeduct_logo_nobg.png';">
       </div>
       <div class="detail-modal-body">
-        <span id="detailCat" style="font-size:11px; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:6px;"></span>
-        <h2 id="detailName" style="font-size:22px; margin-bottom:14px; line-height:1.3;"></h2>
-        <p id="detailDesc" style="color:var(--text-muted); font-size:14px; margin-bottom:24px; flex:1; overflow-y:auto; max-height:220px;"></p>
+        <span id="detailCat" style="font-size: calc(11px * var(--font-scale)); font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:6px;"></span>
+        <h2 id="detailName" style="font-size: calc(22px * var(--font-scale)); margin-bottom:14px; line-height:1.3;"></h2>
+        <p id="detailDesc" style="color:var(--text-muted); font-size: calc(14px * var(--font-scale)); margin-bottom:24px; flex:1; overflow-y:auto; max-height:220px;"></p>
         <button class="btn btn-accent" id="detailInquireBtn" type="button">Request Quotation &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Post Detail Modal -->
+  <div class="modal-overlay" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="detail-modal-window blog-modal-window">
+      <button class="modal-close-btn" id="closeBlogModalBtn" aria-label="Close">&times;</button>
+      <div class="detail-modal-media" id="blogModalMedia">
+        <img id="blogModalImg" src="Images/hdpeduct-logo-woven.svg" alt="">
+      </div>
+      <div class="detail-modal-body">
+        <span class="blog-modal-body-meta" id="blogModalMeta"></span>
+        <h2 id="blogModalTitle"></h2>
+        <div class="blog-modal-text" id="blogModalText"></div>
       </div>
     </div>
   </div>
@@ -3738,7 +3803,7 @@
   <div class="admin-dashboard-view" id="adminDashboardView">
     <header class="admin-nav-bar">
       <div style="display:flex; align-items:center; gap:12px;">
-        <span style="font-size:18px; font-weight:800; color:var(--text-main);">HDP<b>EDUCT</b> Website Editor</span>
+        <span style="font-size: calc(18px * var(--font-scale)); font-weight:800; color:var(--text-main);">HDP<b>EDUCT</b> Website Editor</span>
       </div>
       <div style="display:flex; gap:10px;">
         <button class="btn btn-outline" id="closeAdminViewBtn" type="button">&#8592; Back to Site</button>
@@ -3749,8 +3814,8 @@
     <div class="admin-container">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
         <div>
-          <h2 style="font-size:26px;">Dashboard Overview</h2>
-          <p style="color:var(--text-muted); font-size:14px;">Manage the product catalogue, classifications, collaborative network, homepage slides, and blog posts.</p>
+          <h2 style="font-size: calc(26px * var(--font-scale));">Dashboard Overview</h2>
+          <p style="color:var(--text-muted); font-size: calc(14px * var(--font-scale));">Manage the product catalogue, classifications, collaborative network, homepage slides, and blog posts.</p>
         </div>
         <button class="btn btn-accent" id="adminAddProductModalTrigger" type="button">＋ Add New Product</button>
       </div>
@@ -3786,7 +3851,7 @@
       <div class="admin-panel" id="tabCategories">
         <div class="admin-editor-card">
           <h3>Product Classifications</h3>
-          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Add, edit, or remove product categories. Add an image or logo using its public URL.</p>
+          <p style="color:var(--text-muted); font-size: calc(13px * var(--font-scale)); margin-top:4px;">Add, edit, or remove product categories. Add an image or logo using its public URL.</p>
           <form id="adminCategoryForm" class="admin-editor-form">
             <div class="form-group">
               <label for="categoryNameInput">Classification Name</label>
@@ -3809,7 +3874,7 @@
       <div class="admin-panel" id="tabPartners">
         <div class="admin-editor-card">
           <h3>Collaborative Network</h3>
-          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Manage connections and buyers. Add a public link and a short comment for each entry.</p>
+          <p style="color:var(--text-muted); font-size: calc(13px * var(--font-scale)); margin-top:4px;">Manage connections and buyers. Add a public link and a short comment for each entry.</p>
           <form id="adminPartnerForm" class="admin-editor-form">
             <div class="form-group">
               <label for="partnerNameInput">Name</label>
@@ -3851,7 +3916,7 @@
       <div class="admin-panel" id="tabBlog">
         <div class="admin-editor-card">
           <h3>Blog Posts</h3>
-          <p style="color:var(--text-muted); font-size:13px; margin-top:4px;">Write project updates and announcements for the Blog section. Add an image using its public URL (optional).</p>
+          <p style="color:var(--text-muted); font-size: calc(13px * var(--font-scale)); margin-top:4px;">Write project updates and announcements for the Blog section. Add an image using its public URL (optional).</p>
           <form id="adminBlogForm" class="admin-editor-form">
             <div class="form-group full-width">
               <label for="blogTitleInput">Post Title</label>
@@ -3912,7 +3977,7 @@
             <input id="prodImageFileInput" type="file" accept="image/*" style="padding:8px;">
             <div style="margin-top:8px; display:flex; align-items:center; gap:12px;">
               <img id="prodImagePreview" src="Images/logo.png" alt="Preview" style="width:64px; height:64px; object-fit:contain; border:1px solid var(--border); border-radius:6px; background:var(--bg); padding:4px; display:none;">
-              <button type="button" id="removeProdImageBtn" class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#e05244; display:none;">Remove Picture</button>
+              <button type="button" id="removeProdImageBtn" class="btn btn-outline" style="padding:4px 10px; font-size: calc(11px * var(--font-scale)); color:#e05244; display:none;">Remove Picture</button>
             </div>
           </div>
           <div class="form-group">
@@ -4051,7 +4116,7 @@
         const savedSlides = localStorage.getItem("hdpeduct-hero-slides");
         if (savedSlides) {
           const parsed = JSON.parse(savedSlides);
-          if (Array.isArray(parsed) && parsed.length) heroSlides = parsed;
+          if (Array.isArray(parsed)) heroSlides = parsed;
         }
         const savedCategories = localStorage.getItem("hdpeduct-categories");
         if (savedCategories) {
@@ -4167,6 +4232,29 @@
       $("#closeDetailModalBtn").addEventListener("click", () => closeModal("#detailModal"));
       $("#detailModal").addEventListener("click", e => { if (e.target === $("#detailModal")) closeModal("#detailModal"); });
 
+      const openBlogModal = index => {
+        const post = blogPosts[index];
+        if (!post) return;
+        const image = safeImageReference(post.image || "");
+        const img = $("#blogModalImg");
+        img.src = image || "Images/hdpeduct-logo-woven.svg";
+        img.alt = post.title || "";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = "Images/hdpeduct-logo-woven.svg";
+        };
+        $("#blogModalMedia").classList.toggle("fallback", !image);
+        $("#blogModalMeta").textContent = `${formatBlogDate(post.date)} · ${post.category || "Project Update"} · ${post.status || "Upcoming"}`;
+        $("#blogModalTitle").textContent = post.title || "";
+        $("#blogModalText").textContent = post.content || "";
+        openModal("#blogModal");
+      };
+      $("#closeBlogModalBtn").addEventListener("click", () => closeModal("#blogModal"));
+      $("#blogModal").addEventListener("click", e => { if (e.target === $("#blogModal")) closeModal("#blogModal"); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && $("#blogModal").classList.contains("open")) closeModal("#blogModal");
+      });
+
       // Theme Switcher (persisted: reloads and return visits keep the choice)
       $("#themeToggleBtn").addEventListener("click", () => {
         const next = document.body.dataset.theme === "dark" ? "light" : "dark";
@@ -4268,7 +4356,25 @@
 
       // Hero Carousel Rendering
       function renderHero() {
-        if (!heroSlides.length) return;
+        if (!heroSlides.length) {
+          $("#heroKicker").textContent = "Saudi Arabia Infrastructure";
+          $("#heroTitle").textContent = "Engineered Piping Solutions for Critical Networks";
+          $("#heroDescription").textContent = "High-strength HDPE conduits, multi-way microducts, and infrastructure accessories engineered to ISO/DIN standards.";
+          $("#heroActionBtn").innerHTML = 'View Catalogue <span>↗</span>';
+          $("#heroActionBtn").href = "#catalog";
+          $("#heroCount").textContent = "00 / 00";
+          $("#heroPrevBtn").disabled = true;
+          $("#heroNextBtn").disabled = true;
+          $("#heroDots").innerHTML = "";
+          $(".hero-visual-card").classList.add("logo-fallback");
+          $(".hero-visual-card").innerHTML = `
+            <img src="Images/hdpeduct-logo-woven.svg" alt="Hdpeduct Logo" fetchpriority="high" decoding="async" onerror="this.onerror=null; this.src='Images/logo.png';">
+            <span class="hero-tag">Hdpeduct · KSA</span>
+          `;
+          return;
+        }
+        $(".hero-visual-card").classList.remove("logo-fallback");
+        activeHeroIndex = Math.min(activeHeroIndex, heroSlides.length - 1);
         const slide = heroSlides[activeHeroIndex];
 
         $("#heroKicker").textContent = slide.eyebrow;
@@ -4404,7 +4510,6 @@
         }
         grid.innerHTML = blogPosts.map((post, index) => {
           const image = safeImageReference(post.image || "");
-          const long = (post.content || "").length > 220;
           return `
           <article class="blog-card">
             <div class="blog-thumb${image ? "" : " fallback"}">
@@ -4415,16 +4520,14 @@
               <div class="blog-meta">${escapeHTML(formatBlogDate(post.date))} · ${escapeHTML(post.category || "Project Update")}</div>
               <h3>${escapeHTML(post.title || "")}</h3>
               <p class="blog-content">${escapeHTML(post.content || "")}</p>
-              ${long ? `<button type="button" class="blog-toggle" data-blog-toggle="${index}">Read more</button>` : ""}
+              <button type="button" class="blog-toggle" data-blog-toggle="${index}">Read more</button>
             </div>
           </article>
         `;
         }).join("");
 
         $$("#blogGrid [data-blog-toggle]").forEach(button => button.addEventListener("click", () => {
-          const card = button.closest(".blog-card");
-          const expanded = card.classList.toggle("expanded");
-          button.textContent = expanded ? "Read less" : "Read more";
+          openBlogModal(Number(button.dataset.blogToggle));
         }));
       }
 
@@ -4608,15 +4711,15 @@
                   <strong>${p.name}</strong>
                 </div>
               </td>
-              <td><span style="font-size:12px; color:var(--primary);">${p.category}</span></td>
+              <td><span style="font-size: calc(12px * var(--font-scale)); color:var(--primary);">${p.category}</span></td>
               <td style="text-align:center;">
-                <button class="btn ${isSlided ? 'btn-primary' : 'btn-outline'}" data-toggle-slide="${p.id}" style="padding:4px 10px; font-size:11px;">
+                <button class="btn ${isSlided ? 'btn-primary' : 'btn-outline'}" data-toggle-slide="${p.id}" style="padding:4px 10px; font-size: calc(11px * var(--font-scale));">
                   ${isSlided ? '? Active' : '+ Add Slide'}
                 </button>
               </td>
               <td style="text-align:right;">
-                <button class="btn btn-outline" data-edit-prod="${p.id}" style="padding:4px 10px; font-size:11px; margin-right:4px;">Edit</button>
-                <button class="btn btn-outline" data-del-prod="${p.id}" style="padding:4px 10px; font-size:11px; color:#e05244;">Delete</button>
+                <button class="btn btn-outline" data-edit-prod="${p.id}" style="padding:4px 10px; font-size: calc(11px * var(--font-scale)); margin-right:4px;">Edit</button>
+                <button class="btn btn-outline" data-del-prod="${p.id}" style="padding:4px 10px; font-size: calc(11px * var(--font-scale)); color:#e05244;">Delete</button>
               </td>
             </tr>
           `;
@@ -4625,9 +4728,9 @@
         $("#adminHeroSlidesContainer").innerHTML = heroSlides.map((s, i) => `
           <div style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <span style="font-size:11px; color:var(--accent); font-weight:700;">Slide 0${i + 1}</span>
+              <span style="font-size: calc(11px * var(--font-scale)); color:var(--accent); font-weight:700;">Slide 0${i + 1}</span>
               <h4 style="margin:4px 0;">${s.title}</h4>
-              <p style="margin:0; font-size:12px; color:var(--text-muted);">${s.description}</p>
+              <p style="margin:0; font-size: calc(12px * var(--font-scale)); color:var(--text-muted);">${s.description}</p>
             </div>
             <button class="btn btn-outline" data-remove-slide="${i}" style="color:#e05244;">Remove</button>
           </div>
@@ -4639,7 +4742,6 @@
           if (!p) return;
           const idx = heroSlides.findIndex(s => s.title === p.name);
           if (idx > -1) {
-            if (heroSlides.length <= 1) { showToast("Keep at least one slide."); return; }
             heroSlides.splice(idx, 1);
             showToast(`Removed "${p.name}" from slides.`);
           } else {
@@ -4661,7 +4763,6 @@
 
         $$("[data-remove-slide]").forEach(b => b.addEventListener("click", () => {
           const idx = Number(b.dataset.removeSlide);
-          if (heroSlides.length <= 1) { showToast("At least one slide is required."); return; }
           heroSlides.splice(idx, 1);
           activeHeroIndex = 0;
           persistData();
@@ -4697,11 +4798,22 @@
 
           window.hdpeductDeleteProduct(id)
             .then(() => {
+              const deleted = products.find(p => p.id === id);
+              const deletedName = String(deleted?.name || "").trim().toLowerCase();
+              const deletedImage = deleted ? safeImageReference(deleted.image) : "";
               products = products.filter(p => p.id !== id);
+              heroSlides = heroSlides.filter(slide => {
+                const sameTitle = String(slide.title || "").trim().toLowerCase() === deletedName;
+                const sameImage = Boolean(deletedImage) && safeImageReference(slide.image) === deletedImage;
+                return !sameTitle && !sameImage;
+              });
+              activeHeroIndex = 0;
+              if ($("#detailModal").classList.contains("open")) closeModal("#detailModal");
               persistData();
               renderAdmin();
               renderCatalogue();
-              showToast("Product deleted.");
+              renderHero();
+              showToast("Product deleted from catalogue and hero slides.");
             })
             .catch(error => {
               console.error("Unable to delete product from Supabase:", error);
@@ -4921,7 +5033,7 @@
               </div>
             </div>
           `).join("")
-          : `<p style="color:var(--text-muted); font-size:13px;">No blog posts yet. Write your first post above.</p>`;
+          : `<p style="color:var(--text-muted); font-size: calc(13px * var(--font-scale));">No blog posts yet. Write your first post above.</p>`;
 
         $$("[data-edit-blog]").forEach(button => button.addEventListener("click", () => {
           const index = Number(button.dataset.editBlog);
@@ -5065,8 +5177,18 @@
         const image = safeImageReference(currentUploadedImage);
 
         if (editingProductId) {
+          const previous = products.find(p => p.id === editingProductId);
+          const previousName = String(previous?.name || "").trim().toLowerCase();
+          const previousImage = previous ? safeImageReference(previous.image) : "";
+          const matchesProductSlide = slide =>
+            String(slide.title || "").trim().toLowerCase() === previousName
+            || (Boolean(previousImage) && safeImageReference(slide.image) === previousImage);
           products = products.map(p => p.id === editingProductId ? { ...p, name, category, description, image } : p);
-          heroSlides = heroSlides.map(s => s.title === name ? { ...s, image, description: description.slice(0, 130) + "..." } : s);
+          heroSlides = heroSlides
+            .filter(slide => !matchesProductSlide(slide) || addToSlide)
+            .map(slide => matchesProductSlide(slide)
+              ? { ...slide, title: name, eyebrow: category, description: description.slice(0, 130) + "...", image }
+              : slide);
         } else {
           products.unshift({ id: `p-${Date.now()}`, name, category, description, featured: false, image });
         }
@@ -5189,6 +5311,19 @@
               id: row.id
             };
           });
+        const productNames = new Set(products.map(p => String(p.name || "").trim().toLowerCase()));
+        const productImages = new Set(products.map(p => safeImageReference(p.image)).filter(Boolean));
+        const previousSlideCount = heroSlides.length;
+        heroSlides = heroSlides.filter(slide => {
+          const title = String(slide.title || "").trim().toLowerCase();
+          const image = safeImageReference(slide.image);
+          return productNames.has(title) || (Boolean(image) && productImages.has(image));
+        });
+        if (heroSlides.length !== previousSlideCount) {
+          activeHeroIndex = 0;
+          persistData();
+          renderHero();
+        }
         categories = [...new Set([
           ...categories,
           ...products.map(product => product.category).filter(category => typeof category === "string" && category)
@@ -5421,20 +5556,22 @@
           }
         }
 
-        if (content.heroSlides?.length) {
-          await supabase.from("hero_slides").upsert(
-            content.heroSlides.map((slide, index) => ({
-              id: `slide-${index + 1}`,
-              title: slide.title,
-              eyebrow: slide.eyebrow || "",
-              description: slide.description || "",
-              button_label: slide.buttonLabel || "View Details",
-              destination: slide.destination || "#catalog",
-              image: moduleSafeImageReference(slide.image),
-              sort_order: index
-            })),
-            { onConflict: "id" }
-          ).then(({ error }) => { if (error) throw error; });
+        if (Array.isArray(content.heroSlides)) {
+          if (content.heroSlides.length) {
+            await supabase.from("hero_slides").upsert(
+              content.heroSlides.map((slide, index) => ({
+                id: `slide-${index + 1}`,
+                title: slide.title,
+                eyebrow: slide.eyebrow || "",
+                description: slide.description || "",
+                button_label: slide.buttonLabel || "View Details",
+                destination: slide.destination || "#catalog",
+                image: moduleSafeImageReference(slide.image),
+                sort_order: index
+              })),
+              { onConflict: "id" }
+            ).then(({ error }) => { if (error) throw error; });
+          }
           const keptSlideIds = new Set(content.heroSlides.map((_, index) => `slide-${index + 1}`));
           const { data: existingSlides, error: slideSelectError } =
             await supabase.from("hero_slides").select("id");
@@ -5489,8 +5626,8 @@
           link: item.link || ""
         })));
       }
-      if (slidesResult.data?.length) {
-        window.hdpeductSetSharedHeroSlides?.(slidesResult.data.map(item => ({
+      if (!slidesResult.error) {
+        window.hdpeductSetSharedHeroSlides?.((slidesResult.data || []).map(item => ({
           title: item.title,
           eyebrow: item.eyebrow,
           description: item.description,
