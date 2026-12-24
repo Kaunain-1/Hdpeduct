@@ -5321,7 +5321,11 @@
         });
         if (heroSlides.length !== previousSlideCount) {
           activeHeroIndex = 0;
-          persistData();
+          // Public catalogue loading can run without an admin session. Keep the
+          // pruned slides local here; only an explicit admin edit may sync them.
+          try {
+            localStorage.setItem("hdpeduct-hero-slides", JSON.stringify(heroSlides));
+          } catch (_) {}
           renderHero();
         }
         categories = [...new Set([
